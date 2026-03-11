@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PawLace • Charity — Give Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0F1E;--bg2:#0F1729;--bg3:#141F38;--bg4:#1A2744;--teal:#00B4A6;--teal-l:#00D4C4;--teal-glow:rgba(0,180,166,.2);--amber:#F59E0B;--amber-l:#FCD34D;--amber-glow:rgba(245,158,11,.2);--coral:#FF6B6B;--sky:#7DD3FC;--text:#F0F4FF;--muted:rgba(240,244,255,.5);--glass:rgba(255,255,255,.04);--gb:rgba(255,255,255,.08);--nav-bg:rgba(10,15,30,.93);--card-bg:#0F1729;--card-hover:#141F38;--shadow:rgba(0,0,0,.5);--tr:cubic-bezier(.4,0,.2,1);--font-scale:1}
+[data-theme="light"]{--bg:#F8FAFF;--bg2:#EEF2FF;--bg3:#E4EAFF;--bg4:#D9E3FF;--text:#0A0F1E;--muted:rgba(10,15,30,.55);--glass:rgba(0,0,0,.03);--gb:rgba(0,0,0,.1);--nav-bg:rgba(248,250,255,.95);--card-bg:#EEF2FF;--card-hover:#E4EAFF;--shadow:rgba(0,0,50,.15)}
+[data-contrast="high"]{--text:#FFFFFF;--muted:rgba(255,255,255,.8);--bg:#000000;--bg2:#0A0A0A;--bg3:#111111;--bg4:#1A1A1A;--gb:rgba(255,255,255,.3);--card-bg:#111;--card-hover:#1A1A1A}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;transition:background .3s,color .3s}
+body.lang-ar{font-family:'Cairo',sans-serif;direction:rtl}
+#cur{width:10px;height:10px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;mix-blend-mode:screen;transition:transform .12s}
+#curR{width:36px;height:36px;border:1.5px solid var(--teal-l);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all .25s;opacity:.6}
+body:has(a:hover,button:hover) #cur{transform:scale(3.5);background:var(--amber-l)}
+body:has(a:hover,button:hover) #curR{transform:scale(1.4);border-color:var(--amber)}
+#tb{background:var(--bg3);border-bottom:1px solid var(--gb);padding:7px 52px;display:flex;align-items:center;justify-content:space-between;font-size:.73rem;position:sticky;top:0;z-index:901;backdrop-filter:blur(20px)}
+.tb-l{display:flex;align-items:center;gap:20px;color:var(--muted)}.tb-l a{color:var(--muted);text-decoration:none;transition:color .2s}.tb-l a:hover{color:var(--amber)}
+.tb-r{display:flex;align-items:center;gap:8px}
+.tb-s{width:28px;height:28px;border-radius:7px;background:var(--glass);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.82rem;transition:all .2s;cursor:pointer}
+.tb-s:hover{border-color:var(--amber);color:var(--amber)}
+nav{position:sticky;top:35px;z-index:900;padding:0 52px;background:var(--nav-bg);backdrop-filter:blur(28px);border-bottom:1px solid var(--gb)}
+.nav-in{max-width:1380px;margin:0 auto;height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--text);display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 16px var(--teal-glow)}
+.logo-sub{font-size:.45rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);display:block;margin-top:-4px}
+.nl{display:flex;align-items:center;gap:2px;list-style:none}
+.nl li{position:relative}
+.nl a{padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:none;transition:all .3s;white-space:nowrap;position:relative;display:flex;align-items:center;gap:5px}
+.nl a::after{content:'';position:absolute;bottom:4px;left:13px;right:13px;height:1.5px;background:var(--amber);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+.nl a:hover{color:var(--text)}.nl a:hover::after{transform:scaleX(1);transform-origin:left}
+.nl a.active{color:var(--amber)}.nl a.active::after{transform:scaleX(1)}
+.nav-book{background:linear-gradient(135deg,var(--teal),var(--teal-l))!important;color:#fff!important;font-weight:900!important;padding:8px 20px!important;border-radius:9px!important;box-shadow:0 4px 20px var(--teal-glow)!important}.nav-book:hover{transform:translateY(-2px)}.nav-book::after{display:none!important}
+.dd{position:absolute;top:calc(100% + 6px);left:0;min-width:210px;background:var(--bg2);border:1px solid var(--gb);border-radius:14px;padding:8px;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .25s;z-index:999;backdrop-filter:blur(24px);box-shadow:0 20px 60px var(--shadow)}
+.nl li:hover .dd{opacity:1;pointer-events:all;transform:translateY(0)}
+.dd a{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:9px;font-size:.79rem;color:var(--muted);text-decoration:none;transition:all .2s}.dd a::after{display:none!important}.dd a:hover{background:var(--teal-glow);color:var(--amber)}
+#mbtn{display:none;background:none;border:1px solid var(--gb);color:var(--teal-l);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:1.1rem;align-items:center;justify-content:center}
+.btn-fill{background:linear-gradient(135deg,var(--amber),var(--amber-l));color:#0A0F1E;padding:13px 32px;border-radius:10px;font-weight:800;font-size:.88rem;font-family:inherit;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;box-shadow:0 6px 28px var(--amber-glow)}
+.btn-fill:hover{transform:translateY(-3px)}
+.btn-line{background:var(--glass);color:var(--text);padding:13px 32px;border-radius:10px;font-weight:600;font-size:.88rem;font-family:inherit;border:1px solid var(--gb);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;backdrop-filter:blur(10px)}
+.btn-line:hover{border-color:var(--teal-l);color:var(--teal-l)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-l));color:#fff;padding:13px 32px;border-radius:10px;font-weight:700;font-size:.88rem;font-family:inherit;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;box-shadow:0 6px 28px var(--teal-glow)}
+.btn-teal:hover{transform:translateY(-3px)}
+.sec{padding:96px 52px;position:relative;z-index:2}
+.wrap{max-width:1380px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.66rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.eyebrow::before,.eyebrow::after{content:'';width:24px;height:1px;background:var(--amber);opacity:.5}
+h2.ttl{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.2vw,3rem);font-weight:700;line-height:1.15;margin-bottom:14px}
+h2.ttl em{font-style:italic;color:var(--coral)}
+.sub{color:var(--muted);font-size:.9rem;line-height:1.9;max-width:560px;font-weight:300}
+/* CHARITY PAGE HERO */
+.ch-hero{min-height:60vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--bg2);text-align:center;padding:80px 52px}
+.ch-hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,15,30,.5),rgba(10,15,30,.8)),url('https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?w=1600&q=80') center/cover}
+.ch-blob{position:absolute;top:-10%;left:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,166,.15),transparent 65%);pointer-events:none;animation:pulse 7s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ch-inner{position:relative;z-index:2;max-width:760px}
+.ch-inner .hero-lbl{display:inline-flex;align-items:center;gap:10px;background:rgba(0,180,166,.12);border:1px solid rgba(0,180,166,.3);color:var(--teal-l);padding:6px 18px;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:24px}
+.ch-inner h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4.5rem);font-weight:700;line-height:1.1;margin-bottom:20px}
+.ch-inner h1 em{font-style:italic;color:var(--teal-l)}
+.ch-inner p{color:var(--muted);font-size:1rem;line-height:1.9;margin-bottom:36px;font-weight:300}
+/* IMPACT GRID */
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gb);border:1px solid var(--gb);border-radius:22px;overflow:hidden;margin-bottom:64px}
+.impact-card{background:var(--card-bg);padding:44px 36px;text-align:center;transition:background .3s}
+.impact-card:hover{background:var(--card-hover)}
+.impact-icon{font-size:2.6rem;margin-bottom:16px}
+.impact-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--teal-l);margin-bottom:8px}
+.impact-label{font-size:.84rem;color:var(--muted);line-height:1.6;font-weight:300}
+/* STORY SECTION */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.story-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.story-imgs img{width:100%;object-fit:cover;border-radius:14px;border:1px solid var(--gb);transition:transform .4s}
+.story-imgs img:hover{transform:scale(1.04)}
+.story-imgs img:first-child{grid-column:1/-1;height:240px}
+.story-imgs img:not(:first-child){height:180px}
+/* SHELTERS */
+.shelters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.shelter-card{background:var(--card-bg);border:1px solid var(--gb);border-radius:18px;overflow:hidden;transition:all .4s}
+.shelter-card:hover{border-color:rgba(0,180,166,.4);transform:translateY(-4px)}
+.shelter-img{width:100%;height:160px;object-fit:cover}
+.shelter-info{padding:20px}
+.shelter-info h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px}
+.shelter-info p{font-size:.8rem;color:var(--muted);line-height:1.7;font-weight:300}
+.shelter-tag{display:inline-flex;align-items:center;gap:6px;background:var(--teal-glow);border:1px solid rgba(0,180,166,.3);color:var(--teal-l);padding:4px 12px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:1px;margin-top:12px}
+/* DONATE SECTION */
+.donate-box{background:linear-gradient(135deg,rgba(0,180,166,.08),rgba(245,158,11,.06));border:1px solid rgba(0,180,166,.2);border-radius:24px;padding:56px;text-align:center;max-width:680px;margin:0 auto}
+.donate-box h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;margin-bottom:14px}
+.donate-box h2 em{font-style:italic;color:var(--amber)}
+.donate-box p{color:var(--muted);font-size:.9rem;line-height:1.9;margin-bottom:32px}
+.donate-amounts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.da{background:var(--bg3);border:1px solid var(--gb);border-radius:10px;padding:11px 22px;cursor:pointer;font-size:.88rem;font-weight:700;transition:all .2s;font-family:inherit;color:var(--text)}
+.da:hover,.da.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--teal-l)}
+/* FOOTER (condensed) */
+footer{background:#040810;padding:50px 52px 24px;border-top:1px solid var(--gb)}
+.fg{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;padding-bottom:44px;border-bottom:1px solid var(--gb)}
+.fb p{font-size:.81rem;color:var(--muted);line-height:1.9;font-weight:300;max-width:270px;margin-top:12px}
+.fb .fs{display:flex;gap:10px;margin-top:16px}
+.fb .fs a{width:34px;height:34px;border-radius:9px;background:var(--glass);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:.88rem;text-decoration:none;transition:all .3s;color:var(--muted)}.fb .fs a:hover{background:var(--teal-glow);border-color:var(--teal-l);color:var(--amber)}
+.fc h4{font-size:.63rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.fc a{display:block;font-size:.81rem;color:var(--muted);text-decoration:none;margin-bottom:8px;transition:all .3s;font-weight:300}.fc a:hover{color:var(--amber);padding-left:4px}
+.fbot{max-width:1380px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.73rem;color:rgba(255,255,255,.14)}
+.fl a{color:rgba(255,255,255,.14);text-decoration:none;transition:color .2s;margin-right:18px}.fl a:hover{color:var(--muted)}
+/* ACC PANEL */
+#acc-btn{position:fixed;bottom:160px;right:24px;width:50px;height:50px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;z-index:997;box-shadow:0 4px 20px var(--teal-glow);border:none;color:#fff}
+#acc-panel{position:fixed;bottom:220px;right:24px;width:260px;background:var(--bg2);border:1px solid var(--gb);border-radius:18px;padding:20px;z-index:996;box-shadow:0 20px 60px var(--shadow);display:none;backdrop-filter:blur(20px)}
+#acc-panel.open{display:block}
+#acc-panel h3{font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:16px;text-align:center}
+.acc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.acc-row label{font-size:.78rem;color:var(--muted);flex:1}
+.acc-ctrl{display:flex;gap:6px}
+.acc-btn-sm{background:var(--bg3);border:1px solid var(--gb);color:var(--text);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:inherit}
+.acc-btn-sm:hover{border-color:var(--teal-l);color:var(--teal-l)}.acc-btn-sm.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--teal-l)}
+.acc-divider{height:1px;background:var(--gb);margin:12px 0}
+#rate-fab{position:fixed;bottom:100px;right:24px;background:linear-gradient(135deg,var(--amber),var(--amber-l));border:none;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;z-index:997;box-shadow:0 4px 20px var(--amber-glow);color:#0A0F1E}
+.wa{position:fixed;bottom:30px;right:80px;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 28px rgba(37,211,102,.4);z-index:997;text-decoration:none;transition:all .3s}.wa:hover{transform:scale(1.12)}
+#stb{position:fixed;bottom:30px;right:24px;width:46px;height:46px;background:var(--bg2);border:1px solid var(--gb);border-radius:50%;cursor:pointer;color:var(--amber);font-size:.92rem;display:none;align-items:center;justify-content:center;z-index:997}
+#stb.on{display:flex}
+#tts-bar{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--teal-l);border-radius:30px;padding:8px 20px;font-size:.78rem;color:var(--teal-l);z-index:9998;display:none;align-items:center;gap:8px;backdrop-filter:blur(12px)}
+#tts-bar.on{display:flex}
+.tts-pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:tpulse 1s infinite}
+@keyframes tpulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .75s,transform .75s}.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
+@media(max-width:900px){nav{padding:0 20px;top:0}#tb{display:none}.nl{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg);border-bottom:1px solid var(--gb);padding:16px;gap:4px}.nl.open{display:flex}#mbtn{display:flex}.sec{padding:72px 22px}.story-grid{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr}.shelters-grid{grid-template-columns:1fr}.fg{grid-template-columns:1fr;gap:28px}.ch-hero{padding:60px 22px}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="curR"></div>
+<div id="tts-bar"><div class="tts-pulse"></div><span id="tts-text">Reading aloud...</span><button onclick="stopTTS()" style="background:none;border:1px solid var(--coral);color:var(--coral);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.7rem;font-family:inherit">Stop</button></div>
+
+<div id="tb">
+  <div class="tb-l"><a href="tel:+966500000000">📞 +966 50 000 0000</a><a href="/cdn-cgi/l/email-protection#bfd7dad3d3d0ffcfdec8d3dedcda91ccde">✉️ <span class="__cf_email__" data-cfemail="d5bdb0b9b9ba95a5b4a2b9b4b6b0fba6b4">[email&#160;protected]</span></a><span>📍 Riyadh, Saudi Arabia</span></div>
+  <div class="tb-r"><a href="https://instagram.com" target="_blank" class="tb-s">📸</a><a href="https://twitter.com" target="_blank" class="tb-s">🐦</a><a href="https://wa.me/966500000000" target="_blank" class="tb-s">💬</a></div>
+</div>
+
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo"><div class="logo-mark">🐾</div><div>PawLace<span class="logo-sub">Animal Hotel</span></div></a>
+    <ul class="nl" id="nl">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About ▾</a><div class="dd"><a href="about.html">🏨 Our Story</a><a href="about.html">👥 Our Team</a><a href="about.html">🏆 Certifications</a></div></li>
+      <li><a href="services.html">Services ▾</a><div class="dd"><a href="services.html">✂️ Grooming</a><a href="services.html">🏥 Veterinary</a><a href="services.html">🌲 Walking</a><a href="services.html">📹 Monitoring</a><a href="services.html">🚗 Transport</a></div></li>
+      <li><a href="packages.html">Pricing ▾</a><div class="dd"><a href="packages.html">☀️ Day — 35 SAR</a><a href="packages.html">🥈 Classic — 60 SAR</a><a href="packages.html">👑 Premium — 85 SAR</a><a href="packages.html">✦ Custom</a></div></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="charity.html" class="active">🤍 Charity</a></li>
+      <li><a href="booking.html" class="nav-book">Book Now 🐾</a></li>
+    </ul>
+    <button id="mbtn" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="ch-hero">
+  <div class="ch-hero-bg"></div>
+  <div class="ch-blob"></div>
+  <div class="ch-inner">
+    <div class="hero-lbl">🤍 Give Back Program</div>
+    <h1>Every Booking<br><em>Feeds a Shelter Animal</em></h1>
+    <p>At PawLace, we believe every animal deserves love and care. That's why we partner with local shelters across Saudi Arabia to rescue, rehome, and nourish animals in need.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="booking.html" class="btn-fill">🐾 Book &amp; Give Back</a>
+      <a href="#donate" class="btn-line">Make a Direct Donation</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section class="sec" style="background:var(--bg)">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="eyebrow rv">Our Impact</div>
+      <h2 class="ttl rv" style="text-align:center">Making a <em>Real Difference</em></h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card rv"><div class="impact-icon">🍽️</div><div class="impact-num">8,400+</div><div class="impact-label">Meals donated to<br>shelter animals</div></div>
+      <div class="impact-card rv d1"><div class="impact-icon">🏠</div><div class="impact-num">320+</div><div class="impact-label">Animals rescued<br>and rehomed</div></div>
+      <div class="impact-card rv d2"><div class="impact-icon">🤝</div><div class="impact-num">6</div><div class="impact-label">Partner shelters<br>across Saudi Arabia</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="sec" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="story-grid">
+      <div>
+        <div class="eyebrow rv">Our Story</div>
+        <h2 class="ttl rv">Why We <em>Care</em></h2>
+        <p class="sub rv" style="margin-bottom:24px">PawLace was founded with a simple belief: every animal deserves dignity, warmth, and love. While we provide luxury care for your pets, we never forget the thousands of animals in shelters waiting for their forever homes.</p>
+        <p class="sub rv d1" style="margin-bottom:32px">For every night your pet stays with us, we donate a full meal to a shelter animal. It's our way of saying: if you trust us with your family member, we'll give back to the wider animal community.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap" class="rv d2">
+          <a href="booking.html" class="btn-teal">🐾 Book Now</a>
+          <a href="#shelters" class="btn-line">Meet Our Shelters</a>
+        </div>
+      </div>
+      <div class="story-imgs rv">
+        <img src="https://images.unsplash.com/photo-1551730459-92db2a308d6a?w=800&q=80" alt="Shelter volunteers with dogs">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="Rescued dogs playing">
+        <img src="https://images.unsplash.com/photo-1516132006923-6cf348e5dee2?w=400&q=80" alt="Volunteer caring for cat">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER SHELTERS -->
+<section id="shelters" class="sec" style="background:var(--bg)">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow rv">Partners</div>
+      <h2 class="ttl rv" style="text-align:center">Our Partner <em>Shelters</em></h2>
+    </div>
+    <div class="shelters-grid">
+      <div class="shelter-card rv">
+        <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600&q=80" alt="Riyadh Animal Shelter" class="shelter-img">
+        <div class="shelter-info">
+          <h4>Riyadh Animal Shelter</h4>
+          <p>Our primary partner, caring for over 200 animals at any given time. We provide weekly meal donations and volunteer grooming sessions.</p>
+          <div class="shelter-tag">📍 Riyadh</div>
+        </div>
+      </div>
+      <div class="shelter-card rv d1">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Jeddah Rescue Center" class="shelter-img">
+        <div class="shelter-info">
+          <h4>Jeddah Rescue Center</h4>
+          <p>Specializes in street animal rescue. PawLace sponsors their monthly medical fund and provides emergency foster care for recovering animals.</p>
+          <div class="shelter-tag">📍 Jeddah</div>
+        </div>
+      </div>
+      <div class="shelter-card rv d2">
+        <img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=600&q=80" alt="Dammam Paws Sanctuary" class="shelter-img">
+        <div class="shelter-info">
+          <h4>Dammam Paws Sanctuary</h4>
+          <p>A no-kill sanctuary focused on long-term care for senior and special-needs animals. PawLace provides quarterly supply donations.</p>
+          <div class="shelter-tag">📍 Dammam</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate" class="sec" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="donate-box rv">
+      <div style="font-size:3rem;margin-bottom:16px">🤍</div>
+      <h2>Make a Direct <em>Donation</em></h2>
+      <p>Can't book right now? You can still help animals in need with a direct donation. Every riyal goes straight to our partner shelters — no overhead, no hidden fees.</p>
+      <div class="donate-amounts">
+        <button class="da" onclick="selectAmount(this,'25')">25 SAR</button>
+        <button class="da active" onclick="selectAmount(this,'50')">50 SAR</button>
+        <button class="da" onclick="selectAmount(this,'100')">100 SAR</button>
+        <button class="da" onclick="selectAmount(this,'250')">250 SAR</button>
+        <button class="da" onclick="selectAmount(this,'custom')">Custom</button>
+      </div>
+      <div id="custom-amt" style="display:none;margin-bottom:20px">
+        <input type="number" id="custom-input" placeholder="Enter amount in SAR" style="width:100%;max-width:260px;background:var(--bg3);border:1px solid var(--gb);border-radius:10px;padding:11px 16px;color:var(--text);font-family:inherit;font-size:.88rem;outline:none;text-align:center">
+      </div>
+      <a href="booking.html" class="btn-fill" style="margin:0 auto">🤍 Donate Now via Booking</a>
+      <p style="font-size:.75rem;color:var(--muted);margin-top:16px">Donations are processed through your booking. 100% goes to our shelter partners.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div class="fb">
+      <a href="index.html" class="logo"><div class="logo-mark">🐾</div><div>PawLace<span class="logo-sub">Animal Hotel</span></div></a>
+      <p>A luxury hotel specializing in pet care. Premium environment, 24/7 veterinary care, and unmatched services.</p>
+      <div class="fs"><a href="https://instagram.com" target="_blank" title="Instagram">📸</a><a href="https://twitter.com" target="_blank" title="Twitter">🐦</a><a href="https://snapchat.com" target="_blank" title="Snapchat">👻</a><a href="https://tiktok.com" target="_blank" title="TikTok">🎵</a><a href="https://wa.me/966500000000" target="_blank" title="WhatsApp">💬</a></div>
+    </div>
+    <div class="fc"><h4>Navigation</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="charity.html">🤍 Charity</a></div>
+    <div class="fc"><h4>Packages</h4><a href="packages.html">Day Package</a><a href="packages.html">Classic</a><a href="packages.html">Premium</a><a href="packages.html">Custom</a></div>
+    <div class="fc"><h4>Contact</h4><a href="tel:+966500000000">📞 +966 50 000 0000</a><a href="/cdn-cgi/l/email-protection#0c64696060634c7c6d7b606d6f69227f6d">✉️ <span class="__cf_email__" data-cfemail="543c3138383b14243523383537317a2735">[email&#160;protected]</span></a><a href="contact.html">📍 Riyadh</a><a href="booking.html">🐾 Book Now</a></div>
+  </div>
+  <div class="fbot"><span>© 2025 PawLace Animal Hotel — All Rights Reserved</span><div class="fl"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="rating.html">⭐ Rate Us</a></div></div>
+</footer>
+
+<button id="acc-btn" onclick="toggleAcc()" title="Accessibility">♿</button>
+<div id="acc-panel">
+  <h3>Accessibility</h3>
+  <div class="acc-row"><label>Theme</label><div class="acc-ctrl"><button class="acc-btn-sm active" id="btn-dark" onclick="setTheme('dark')">🌙</button><button class="acc-btn-sm" id="btn-light" onclick="setTheme('light')">☀️</button></div></div>
+  <div class="acc-row"><label>Contrast</label><div class="acc-ctrl"><button class="acc-btn-sm" id="btn-contrast" onclick="toggleContrast()">◑</button></div></div>
+  <div class="acc-row"><label>Text Size</label><div class="acc-ctrl"><button class="acc-btn-sm" onclick="changeFont(-1)">A−</button><button class="acc-btn-sm" onclick="changeFont(0)">A</button><button class="acc-btn-sm" onclick="changeFont(1)">A+</button></div></div>
+  <div class="acc-row"><label>Rotation</label><div class="acc-ctrl"><button class="acc-btn-sm" onclick="rotate(-90)">↺</button><button class="acc-btn-sm" onclick="rotate(0)">↕</button><button class="acc-btn-sm" onclick="rotate(90)">↻</button></div></div>
+  <div class="acc-divider"></div>
+  <div class="acc-row"><label>Read Aloud</label><div class="acc-ctrl"><button class="acc-btn-sm" id="btn-tts" onclick="toggleTTS()">🔊</button></div></div>
+  <div class="acc-divider"></div>
+  <div class="acc-row"><label>Language</label><div class="acc-ctrl"><button class="acc-btn-sm active" id="btn-en" onclick="setLang('en')">EN</button><button class="acc-btn-sm" id="btn-ar" onclick="setLang('ar')">AR</button></div></div>
+</div>
+<button id="rate-fab" onclick="window.location.href='index.html#rating'" title="Rate us">⭐</button>
+<a href="https://wa.me/966500000000" target="_blank" class="wa">💬</a>
+<button id="stb" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+document.addEventListener('mousemove',e=>{cur.style.cssText=`left:${e.clientX-5}px;top:${e.clientY-5}px`;setTimeout(()=>{curR.style.cssText=`left:${e.clientX-18}px;top:${e.clientY-18}px`},70)});
+const ob=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ob.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+window.addEventListener('scroll',()=>document.getElementById('stb').classList.toggle('on',scrollY>300));
+function toggleMenu(){const nl=document.getElementById('nl');nl.classList.toggle('open');document.getElementById('mbtn').textContent=nl.classList.contains('open')?'✕':'☰'}
+function toggleAcc(){document.getElementById('acc-panel').classList.toggle('open')}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('btn-dark').classList.toggle('active',t==='dark');document.getElementById('btn-light').classList.toggle('active',t==='light');localStorage.setItem('pl-theme',t)}
+let hc=false;function toggleContrast(){hc=!hc;document.documentElement.setAttribute('data-contrast',hc?'high':'normal');document.getElementById('btn-contrast').classList.toggle('active',hc)}
+let fs=1;function changeFont(d){if(d===0)fs=1;else fs=Math.min(1.5,Math.max(.7,fs+d*.1));document.body.style.fontSize=`calc(1rem * ${fs})`}
+let rot=0;function rotate(d){if(d===0)rot=0;else rot=(rot+d)%360;document.body.style.transform=`rotate(${rot}deg)`}
+let ttsOn=false;function toggleTTS(){ttsOn=!ttsOn;document.getElementById('btn-tts').classList.toggle('active',ttsOn);if(!ttsOn){stopTTS();return;}const u=new SpeechSynthesisUtterance(document.body.innerText.substring(0,2000));u.lang='en-US';u.rate=.9;u.onstart=()=>document.getElementById('tts-bar').classList.add('on');u.onend=()=>document.getElementById('tts-bar').classList.remove('on');window.speechSynthesis.speak(u)}
+function stopTTS(){window.speechSynthesis.cancel();document.getElementById('tts-bar').classList.remove('on')}
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-ar').classList.toggle('active',l==='ar');document.documentElement.lang=l;document.body.classList.toggle('lang-ar',l==='ar');document.documentElement.dir=l==='ar'?'rtl':'ltr';localStorage.setItem('pl-lang',l)}
+function selectAmount(btn,amt){document.querySelectorAll('.da').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('custom-amt').style.display=amt==='custom'?'block':'none'}
+window.onload=()=>{const savedTheme=localStorage.getItem('pl-theme');if(savedTheme)setTheme(savedTheme);const savedLang=localStorage.getItem('pl-lang');if(savedLang)setLang(savedLang)}
+</script>
+</body>
+</html>

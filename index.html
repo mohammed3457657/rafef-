@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PawLace • Home — Animal Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — THEME SYSTEM
+═══════════════════════════════════════════════════ */
+:root {
+  /* Dark theme (default) */
+  --bg:#0A0F1E; --bg2:#0F1729; --bg3:#141F38; --bg4:#1A2744;
+  --teal:#00B4A6; --teal-l:#00D4C4; --teal-glow:rgba(0,180,166,.2);
+  --amber:#F59E0B; --amber-l:#FCD34D; --amber-glow:rgba(245,158,11,.2);
+  --coral:#FF6B6B; --sky:#7DD3FC;
+  --text:#F0F4FF; --muted:rgba(240,244,255,.5);
+  --glass:rgba(255,255,255,.04); --gb:rgba(255,255,255,.08);
+  --nav-bg:rgba(10,15,30,.93);
+  --card-bg:#0F1729; --card-hover:#141F38;
+  --shadow:rgba(0,0,0,.5);
+  --tr:cubic-bezier(.4,0,.2,1);
+  --font-scale:1;
+  --rotation:0deg;
+}
+[data-theme="light"] {
+  --bg:#F8FAFF; --bg2:#EEF2FF; --bg3:#E4EAFF; --bg4:#D9E3FF;
+  --text:#0A0F1E; --muted:rgba(10,15,30,.55);
+  --glass:rgba(0,0,0,.03); --gb:rgba(0,0,0,.1);
+  --nav-bg:rgba(248,250,255,.95);
+  --card-bg:#EEF2FF; --card-hover:#E4EAFF;
+  --shadow:rgba(0,0,50,.15);
+}
+[data-contrast="high"] {
+  --text:#FFFFFF; --muted:rgba(255,255,255,.8);
+  --bg:#000000; --bg2:#0A0A0A; --bg3:#111111; --bg4:#1A1A1A;
+  --gb:rgba(255,255,255,.3); --card-bg:#111; --card-hover:#1A1A1A;
+}
+[data-contrast="high"][data-theme="light"] {
+  --text:#000000; --muted:rgba(0,0,0,.8);
+  --bg:#FFFFFF; --bg2:#F5F5F5; --bg3:#EEEEEE; --bg4:#E0E0E0;
+  --gb:rgba(0,0,0,.3); --card-bg:#F5F5F5; --card-hover:#EEEEEE;
+}
+
+/* ═══════════════════════════════════════════════════
+   BASE RESET & TYPOGRAPHY
+═══════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;cursor:none;
+  font-size:calc(1rem * var(--font-scale));
+  transform:rotate(var(--rotation));
+  transform-origin:center center;
+  transition:background .3s,color .3s;
+}
+body.lang-ar{font-family:'Cairo',sans-serif;direction:rtl}
+#cur{width:10px;height:10px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;mix-blend-mode:screen;transition:transform .12s}
+#curR{width:36px;height:36px;border:1.5px solid var(--teal-l);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all .25s;opacity:.6}
+body:has(a:hover,button:hover) #cur{transform:scale(3.5);background:var(--amber-l)}
+body:has(a:hover,button:hover) #curR{transform:scale(1.4);border-color:var(--amber)}
+#cvs{position:fixed;inset:0;z-index:0;pointer-events:none}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
+
+/* ═══════════════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════════════ */
+#tb{background:var(--bg3);border-bottom:1px solid var(--gb);padding:7px 52px;display:flex;align-items:center;justify-content:space-between;font-size:.73rem;position:sticky;top:0;z-index:901;backdrop-filter:blur(20px)}
+.tb-l{display:flex;align-items:center;gap:20px;color:var(--muted)}
+.tb-l a{color:var(--muted);text-decoration:none;transition:color .2s}
+.tb-l a:hover{color:var(--amber)}
+.tb-r{display:flex;align-items:center;gap:8px}
+.tb-s{width:28px;height:28px;border-radius:7px;background:var(--glass);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.82rem;transition:all .2s;cursor:pointer}
+.tb-s:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════ */
+nav{position:sticky;top:35px;z-index:900;padding:0 52px;background:var(--nav-bg);backdrop-filter:blur(28px);border-bottom:1px solid var(--gb);transition:background .3s}
+.nav-in{max-width:1380px;margin:0 auto;height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--text);display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 16px var(--teal-glow)}
+.logo-sub{font-size:.45rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);display:block;margin-top:-4px}
+.nl{display:flex;align-items:center;gap:2px;list-style:none}
+.nl li{position:relative}
+.nl a{padding:7px 13px;border-radius:8px;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:none;transition:all .3s;white-space:nowrap;position:relative;display:flex;align-items:center;gap:5px}
+.nl a::after{content:'';position:absolute;bottom:4px;left:13px;right:13px;height:1.5px;background:var(--amber);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+.nl a:hover{color:var(--text)}.nl a:hover::after{transform:scaleX(1);transform-origin:left}
+.nl a.active{color:var(--amber)}.nl a.active::after{transform:scaleX(1)}
+.nav-book{background:linear-gradient(135deg,var(--teal),var(--teal-l))!important;color:#fff!important;font-weight:900!important;padding:8px 20px!important;border-radius:9px!important;box-shadow:0 4px 20px var(--teal-glow)!important}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--teal-glow)!important}.nav-book::after{display:none!important}
+.dd{position:absolute;top:calc(100% + 6px);left:0;min-width:210px;background:var(--bg2);border:1px solid var(--gb);border-radius:14px;padding:8px;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .25s var(--tr);z-index:999;backdrop-filter:blur(24px);box-shadow:0 20px 60px var(--shadow)}
+.nl li:hover .dd{opacity:1;pointer-events:all;transform:translateY(0)}
+.dd a{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:9px;font-size:.79rem;color:var(--muted);text-decoration:none;transition:all .2s}
+.dd a::after{display:none!important}
+.dd a:hover{background:var(--teal-glow);color:var(--amber)}
+#mbtn{display:none;background:none;border:1px solid var(--gb);color:var(--teal-l);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:1.1rem;align-items:center;justify-content:center;transition:all .2s}
+#mbtn:hover{background:var(--teal-glow)}
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;z-index:2}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,15,30,.3) 0%,rgba(10,15,30,.7) 55%,var(--bg) 100%),url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1900&q=85') center/cover no-repeat}
+.hero-blob{position:absolute;bottom:-20%;left:-10%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--teal-glow),transparent 65%);pointer-events:none;animation:pulse 6s ease-in-out infinite}
+.hero-blob2{position:absolute;top:-15%;right:-5%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,var(--amber-glow),transparent 65%);pointer-events:none;animation:pulse 8s ease-in-out infinite reverse}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.hw{max-width:1380px;margin:0 auto;padding:0 52px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;width:100%;position:relative;z-index:3}
+.hero-lbl{display:inline-flex;align-items:center;gap:10px;background:rgba(0,180,166,.12);border:1px solid rgba(0,180,166,.3);color:var(--teal-l);padding:6px 18px;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:26px;animation:fu .9s .1s both}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4.8vw,4.8rem);font-weight:700;line-height:1.1;margin-bottom:22px;animation:fu .9s .3s both}
+.hero h1 em{font-style:italic;color:var(--amber);display:block}
+.hero-p{color:var(--muted);font-size:.97rem;line-height:1.9;max-width:480px;margin-bottom:40px;font-weight:300;animation:fu .9s .5s both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fu .9s .7s both}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;animation:fu .9s .9s both}
+.hp{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--gb);padding:5px 13px;border-radius:30px;font-size:.7rem;color:var(--muted)}
+.hp .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.hero-imgs{position:relative;animation:fl .9s .4s both}
+.hero-img-main{width:100%;height:360px;object-fit:cover;border-radius:22px;border:1px solid var(--gb);box-shadow:0 28px 70px var(--shadow);transition:transform .6s var(--tr);cursor:pointer}
+.hero-imgs:hover .hero-img-main{transform:scale(1.02)}
+.hero-img-sm{position:absolute;bottom:-28px;right:-18px;width:46%;height:190px;object-fit:cover;border-radius:16px;border:1px solid var(--gb);box-shadow:-14px 14px 46px var(--shadow);transition:transform .6s var(--tr);cursor:pointer}
+.hero-imgs:hover .hero-img-sm{transform:translate(4px,-4px)}
+.hero-tag{position:absolute;top:18px;left:18px;background:rgba(10,15,30,.82);backdrop-filter:blur(16px);border:1px solid rgba(0,180,166,.3);border-radius:40px;padding:9px 16px;display:flex;align-items:center;gap:9px}
+.hero-tag .v{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--amber)}
+.hero-tag .l{font-size:.68rem;color:var(--muted)}
+.sh{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fu .9s 1.2s both}
+.sh span{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.sline{width:1px;height:42px;background:linear-gradient(to bottom,var(--amber),transparent);animation:sl 2s infinite}
+@keyframes sl{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ═══════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════ */
+.btn-fill{background:linear-gradient(135deg,var(--amber),var(--amber-l));color:#0A0F1E;padding:13px 32px;border-radius:10px;font-weight:800;font-size:.88rem;font-family:'Plus Jakarta Sans','Cairo',sans-serif;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s var(--tr);box-shadow:0 6px 28px var(--amber-glow)}
+.btn-fill:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 36px rgba(245,158,11,.4)}
+.btn-line{background:var(--glass);color:var(--text);padding:13px 32px;border-radius:10px;font-weight:600;font-size:.88rem;font-family:'Plus Jakarta Sans','Cairo',sans-serif;border:1px solid var(--gb);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;backdrop-filter:blur(10px)}
+.btn-line:hover{border-color:var(--teal-l);color:var(--teal-l);background:var(--teal-glow)}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-l));color:#fff;padding:13px 32px;border-radius:10px;font-weight:700;font-size:.88rem;font-family:'Plus Jakarta Sans','Cairo',sans-serif;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s;box-shadow:0 6px 28px var(--teal-glow)}
+.btn-teal:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,180,166,.45)}
+
+/* ═══════════════════════════════════════════════════
+   PAGE NAVIGATION CARDS
+═══════════════════════════════════════════════════ */
+.page-nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.page-nav-card{background:var(--card-bg);border:1px solid var(--gb);border-radius:18px;padding:28px 24px;text-decoration:none;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;transition:all .35s var(--tr);cursor:pointer}
+.page-nav-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 0%,var(--teal-glow),transparent 60%);opacity:0;transition:opacity .35s}
+.page-nav-card:hover{border-color:rgba(0,180,166,.4);transform:translateY(-5px);box-shadow:0 16px 40px var(--shadow)}
+.page-nav-card:hover::before{opacity:1}
+.pnc-icon{font-size:2rem;margin-bottom:4px;display:block;transition:transform .3s}
+.page-nav-card:hover .pnc-icon{transform:scale(1.15)}
+.pnc-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);transition:color .3s}
+.page-nav-card:hover .pnc-title{color:var(--amber)}
+.pnc-desc{font-size:.76rem;color:var(--muted);line-height:1.5;font-weight:300;flex:1}
+.pnc-arrow{font-size:.82rem;color:var(--teal-l);font-weight:700;opacity:0;transform:translateX(-6px);transition:all .3s;margin-top:4px}
+.page-nav-card:hover .pnc-arrow{opacity:1;transform:translateX(0)}
+.pnc-charity{border-color:rgba(0,180,166,.15)}
+.pnc-charity:hover{border-color:rgba(0,180,166,.5)}
+.pnc-book{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.06));border-color:rgba(245,158,11,.25)}
+.pnc-book:hover{border-color:var(--amber);background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(245,158,11,.08))}
+.pnc-book .pnc-title{color:var(--amber)}
+
+/* ═══════════════════════════════════════════════════
+   VIDEO SECTION
+═══════════════════════════════════════════════════ */
+.video-wrap{border-radius:22px;overflow:hidden;border:1px solid var(--gb);box-shadow:0 30px 80px var(--shadow);position:relative}
+.video-thumbnail{position:relative;width:100%;height:480px;overflow:hidden}
+.video-thumbnail img{transition:transform .6s var(--tr)}
+.video-thumbnail:hover img{transform:scale(1.03)}
+.vid-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,15,30,.2),rgba(10,15,30,.55));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.play-btn{width:80px;height:80px;border-radius:50%;background:rgba(10,15,30,.7);border:2px solid rgba(245,158,11,.6);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px);transition:all .3s;box-shadow:0 0 0 0 rgba(245,158,11,.3)}
+.video-thumbnail:hover .play-btn{background:rgba(245,158,11,.2);border-color:var(--amber);box-shadow:0 0 0 14px rgba(245,158,11,.1),0 0 0 28px rgba(245,158,11,.05)}
+.play-icon{color:var(--amber);font-size:1.8rem;margin-left:6px;transition:transform .3s}
+.video-thumbnail:hover .play-icon{transform:scale(1.1)}
+.vid-badge{background:rgba(10,15,30,.8);border:1px solid var(--gb);border-radius:30px;padding:7px 20px;font-size:.75rem;color:var(--muted);backdrop-filter:blur(10px);letter-spacing:1px}
+
+/* ═══════════════════════════════════════════════════
+   PHOTO SHOWCASE GRID
+═══════════════════════════════════════════════════ */
+.showcase-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:240px 240px;gap:14px}
+.sg-item{border-radius:16px;overflow:hidden;border:1px solid var(--gb);position:relative;cursor:pointer}
+.sg-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--tr)}
+.sg-item:hover img{transform:scale(1.08)}
+.sg-tall{grid-row:1/3;grid-column:1/2}
+.sg-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,15,30,.88),transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:16px}
+.sg-item:hover .sg-ov{opacity:1}
+.sg-label{font-size:.78rem;color:var(--amber);font-weight:700;letter-spacing:.5px}
+
+/* ═══════════════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════════════ */
+.mq{background:linear-gradient(90deg,var(--teal),var(--teal-l));padding:13px 0;overflow:hidden;position:relative;z-index:2}
+.mq-t{display:flex;width:max-content;animation:mq 22s linear infinite}
+.mq-i{display:flex;align-items:center;gap:16px;padding:0 32px;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.mq-d{width:5px;height:5px;background:rgba(255,255,255,.3);border-radius:50%}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════════════ */
+.sec{padding:96px 52px;position:relative;z-index:2}
+.wrap{max-width:1380px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.66rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.eyebrow::before,.eyebrow::after{content:'';width:24px;height:1px;background:var(--amber);opacity:.5}
+h2.ttl{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.2vw,3rem);font-weight:700;line-height:1.15;margin-bottom:14px}
+h2.ttl em{font-style:italic;color:var(--coral)}
+.sub{color:var(--muted);font-size:.9rem;line-height:1.9;max-width:560px;font-weight:300}
+
+/* ═══════════════════════════════════════════════════
+   SERVICE CARDS
+═══════════════════════════════════════════════════ */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gb);border:1px solid var(--gb);border-radius:22px;overflow:hidden}
+.sc{background:var(--card-bg);padding:44px 36px;transition:all .4s var(--tr);cursor:pointer;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,var(--teal-glow),transparent 65%);opacity:0;transition:opacity .4s}
+.sc:hover::before{opacity:1}.sc:hover{background:var(--card-hover)}
+.sc-n{font-family:'Playfair Display',serif;font-size:2.8rem;color:rgba(0,180,166,.12);line-height:1;margin-bottom:16px;transition:color .3s}
+.sc:hover .sc-n{color:rgba(0,180,166,.4)}
+.sc-i{font-size:1.6rem;margin-bottom:16px;display:block}
+.sc h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:10px;color:var(--text);transition:color .3s}
+.sc:hover h3{color:var(--amber)}
+.sc p{font-size:.81rem;color:var(--muted);line-height:1.85;font-weight:300}
+.sc-m{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin-top:18px;opacity:0;transform:translateX(8px);transition:all .3s}
+.sc:hover .sc-m{opacity:1;transform:translateX(0)}
+
+/* ═══════════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════════ */
+.stats{background:linear-gradient(135deg,var(--bg2),var(--bg3));padding:72px 52px;border-top:1px solid var(--gb);border-bottom:1px solid var(--gb);position:relative;z-index:2}
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);max-width:1380px;margin:0 auto;gap:1px;background:var(--gb);border-radius:18px;overflow:hidden}
+.st{background:var(--card-bg);padding:44px 24px;text-align:center;transition:background .3s}
+.st:hover{background:var(--card-hover)}
+.sn{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--amber);line-height:1;margin-bottom:9px}
+.sl2{font-size:.76rem;color:var(--muted);letter-spacing:.5px;font-weight:300}
+
+/* ═══════════════════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════════════════ */
+.gg{columns:4;column-gap:14px}
+.gi{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;border:1px solid var(--gb);cursor:pointer;position:relative}
+.gi img{width:100%;display:block;transition:transform .55s var(--tr)}
+.gi:hover img{transform:scale(1.09)}
+.gov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,15,30,.92),transparent 50%);opacity:0;transition:opacity .35s;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.gi:hover .gov{opacity:1}
+.gn{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:var(--sky)}
+.gb2{font-size:.7rem;color:var(--amber);letter-spacing:1px;margin-top:2px}
+.gz{position:absolute;top:10px;left:10px;width:32px;height:32px;background:rgba(10,15,30,.7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:0;transition:opacity .3s;backdrop-filter:blur(8px)}
+.gi:hover .gz{opacity:1}
+
+/* ═══════════════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════════════ */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tc{background:var(--card-bg);border:1px solid var(--gb);border-radius:20px;padding:34px;position:relative;transition:all .4s}
+.tc:hover{border-color:rgba(0,180,166,.4);transform:translateY(-4px)}
+.tq{position:absolute;top:18px;left:22px;font-family:'Playfair Display',serif;font-size:3.8rem;color:var(--teal-l);opacity:.12;line-height:1}
+.ts{color:var(--amber);font-size:.83rem;margin-bottom:14px}
+.tt{font-size:.85rem;line-height:1.9;color:var(--muted);font-weight:300;margin-bottom:22px}
+.tw{display:flex;align-items:center;gap:13px}
+.ta{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal-glow),var(--bg4));border:1px solid rgba(0,180,166,.3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.tn{font-size:.82rem;font-weight:700;margin-bottom:2px}
+.tr2{font-size:.7rem;color:var(--muted)}
+
+/* ═══════════════════════════════════════════════════
+   CTA SECTION
+═══════════════════════════════════════════════════ */
+.cta{padding:120px 52px;position:relative;overflow:hidden;z-index:2;background:var(--bg2)}
+.cta-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,180,166,.07),rgba(245,158,11,.05))}
+.cg1{position:absolute;top:20%;left:10%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,var(--teal-glow),transparent 65%);pointer-events:none}
+.cg2{position:absolute;bottom:10%;right:8%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--amber-glow),transparent 65%);pointer-events:none}
+.ci{position:relative;z-index:3;text-align:center;max-width:660px;margin:0 auto}
+.ci h2{font-family:'Playfair Display',serif;font-size:clamp(2.1rem,4.2vw,4rem);font-weight:700;line-height:1.15;margin-bottom:20px}
+.ci h2 em{font-style:italic;color:var(--amber);display:block}
+.ci p{color:var(--muted);font-size:.93rem;margin-bottom:40px;line-height:1.9;font-weight:300}
+.cb{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+footer{background:#040810;padding:68px 52px 26px;border-top:1px solid var(--gb);position:relative;z-index:2}
+.fg{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;padding-bottom:48px;border-bottom:1px solid var(--gb)}
+.fb .logo{margin-bottom:16px;display:block}
+.fb p{font-size:.81rem;color:var(--muted);line-height:1.9;font-weight:300;max-width:270px}
+.fb .fs{display:flex;gap:10px;margin-top:18px}
+.fb .fs a{width:34px;height:34px;border-radius:9px;background:var(--glass);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:.88rem;text-decoration:none;transition:all .3s;color:var(--muted)}
+.fb .fs a:hover{background:var(--teal-glow);border-color:var(--teal-l);color:var(--amber)}
+.fc h4{font-size:.63rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.fc a{display:block;font-size:.81rem;color:var(--muted);text-decoration:none;margin-bottom:8px;transition:all .3s;font-weight:300}
+.fc a:hover{color:var(--amber);padding-left:5px}
+.fbot{max-width:1380px;margin:24px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.73rem;color:rgba(255,255,255,.14)}
+.fl a{color:rgba(255,255,255,.14);text-decoration:none;transition:color .2s;margin-right:18px}
+.fl a:hover{color:var(--muted)}
+
+/* ═══════════════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════════════ */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.95);backdrop-filter:blur(12px);z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:16px}
+#lb.on{display:flex}
+#lb-img{max-width:90vw;max-height:80vh;border-radius:14px;object-fit:contain;border:1px solid var(--gb);animation:pi .3s var(--tr)}
+@keyframes pi{from{transform:scale(.83);opacity:0}to{transform:scale(1);opacity:1}}
+#lb-x{position:absolute;top:20px;right:20px;width:40px;height:40px;background:var(--bg2);border:1px solid var(--gb);border-radius:50%;cursor:pointer;color:var(--text);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+#lb-x:hover{border-color:var(--coral);color:var(--coral)}
+#lb-cap{background:rgba(10,15,30,.88);backdrop-filter:blur(10px);border:1px solid var(--gb);border-radius:26px;padding:8px 24px;font-family:'Playfair Display',serif;font-style:italic;color:var(--sky);font-size:.92rem}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(10,15,30,.7);border:1px solid var(--gb);border-radius:50%;cursor:pointer;color:var(--text);font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(8px)}
+.lb-nav:hover{background:var(--teal-glow);border-color:var(--teal-l)}
+#lb-prev{left:20px}#lb-next{right:20px}
+
+/* ═══════════════════════════════════════════════════
+   ACCESSIBILITY PANEL 
+═══════════════════════════════════════════════════ */
+#acc-btn{position:fixed;bottom:160px;right:24px;width:50px;height:50px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;z-index:997;box-shadow:0 4px 20px var(--teal-glow);transition:all .3s;border:none;color:#fff}
+#acc-btn:hover{transform:scale(1.1)}
+#acc-panel{position:fixed;bottom:220px;right:24px;width:270px;background:var(--bg2);border:1px solid var(--gb);border-radius:18px;padding:20px;z-index:996;box-shadow:0 20px 60px var(--shadow);display:none;backdrop-filter:blur(20px)}
+#acc-panel.open{display:block;animation:fu .25s both}
+#acc-panel h3{font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:16px;text-align:center}
+.acc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.acc-row label{font-size:.78rem;color:var(--muted);flex:1}
+.acc-ctrl{display:flex;gap:6px}
+.acc-btn-sm{background:var(--bg3);border:1px solid var(--gb);color:var(--text);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:inherit}
+.acc-btn-sm:hover{border-color:var(--teal-l);color:var(--teal-l)}
+.acc-btn-sm.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--teal-l)}
+.acc-divider{height:1px;background:var(--gb);margin:12px 0}
+
+/* ═══════════════════════════════════════════════════
+   TTS INDICATOR
+═══════════════════════════════════════════════════ */
+#tts-bar{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--teal-l);border-radius:30px;padding:8px 20px;font-size:.78rem;color:var(--teal-l);z-index:9998;display:none;align-items:center;gap:8px;backdrop-filter:blur(12px)}
+#tts-bar.on{display:flex}
+.tts-pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:tpulse 1s infinite}
+@keyframes tpulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* ═══════════════════════════════════════════════════
+   TRANSLATE MODAL
+═══════════════════════════════════════════════════ */
+#tr-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);z-index:9998;display:none;align-items:center;justify-content:center}
+#tr-modal.on{display:flex}
+.tr-box{background:var(--bg2);border:1px solid var(--gb);border-radius:22px;padding:36px;max-width:380px;width:90%;text-align:center}
+.tr-box h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px}
+.tr-box p{color:var(--muted);font-size:.83rem;margin-bottom:24px;line-height:1.7}
+.tr-langs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.tr-lang{background:var(--bg3);border:1px solid var(--gb);border-radius:10px;padding:11px;cursor:pointer;font-size:.82rem;color:var(--muted);transition:all .2s;font-family:inherit}
+.tr-lang:hover,.tr-lang.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--text)}
+
+/* ═══════════════════════════════════════════════════
+   RATING BUTTON + MODAL
+═══════════════════════════════════════════════════ */
+#rate-fab{position:fixed;bottom:100px;right:24px;background:linear-gradient(135deg,var(--amber),var(--amber-l));border:none;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;z-index:997;box-shadow:0 4px 20px var(--amber-glow);transition:all .3s;color:#0A0F1E}
+#rate-fab:hover{transform:scale(1.1)}
+#rate-modal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+#rate-modal.on{display:flex}
+.rm-box{background:var(--bg2);border:1px solid rgba(245,158,11,.3);border-radius:24px;padding:44px 40px;max-width:500px;width:100%;position:relative;box-shadow:0 40px 90px var(--shadow);animation:pi .3s both}
+.rm-close{position:absolute;top:14px;right:14px;width:30px;height:30px;background:var(--bg3);border:1px solid var(--gb);border-radius:50%;cursor:pointer;color:var(--muted);font-size:.88rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.rm-close:hover{border-color:var(--coral);color:var(--coral)}
+.rm-title{font-family:'Playfair Display',serif;font-size:1.8rem;text-align:center;margin-bottom:8px}
+.rm-sub{text-align:center;color:var(--muted);font-size:.84rem;margin-bottom:26px}
+.stars-row{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.star{font-size:2.2rem;cursor:pointer;transition:transform .2s;filter:grayscale(1);opacity:.4}
+.star.active,.star:hover{filter:none;opacity:1;transform:scale(1.15)}
+.rm-comment{width:100%;background:var(--bg3);border:1px solid var(--gb);border-radius:12px;padding:13px 16px;color:var(--text);font-family:'Plus Jakarta Sans','Cairo',sans-serif;font-size:.85rem;resize:vertical;min-height:90px;margin-bottom:16px;transition:border .2s;outline:none}
+.rm-comment:focus{border-color:var(--teal-l)}
+.rm-name{width:100%;background:var(--bg3);border:1px solid var(--gb);border-radius:12px;padding:11px 16px;color:var(--text);font-family:'Plus Jakarta Sans','Cairo',sans-serif;font-size:.85rem;margin-bottom:16px;outline:none;transition:border .2s}
+.rm-name:focus{border-color:var(--teal-l)}
+#reviews-list{margin-top:32px;max-height:260px;overflow-y:auto}
+#reviews-list::-webkit-scrollbar{width:4px}
+#reviews-list::-webkit-scrollbar-track{background:var(--bg3)}
+#reviews-list::-webkit-scrollbar-thumb{background:var(--teal)}
+.rv-card{background:var(--bg3);border:1px solid var(--gb);border-radius:14px;padding:16px;margin-bottom:12px}
+.rv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rv-name{font-weight:700;font-size:.82rem}
+.rv-stars{color:var(--amber);font-size:.8rem}
+.rv-text{font-size:.81rem;color:var(--muted);line-height:1.7}
+.rv-date{font-size:.68rem;color:var(--muted);margin-top:6px}
+
+/* ═══════════════════════════════════════════════════
+   FLOAT BUTTONS
+═══════════════════════════════════════════════════ */
+.wa{position:fixed;bottom:30px;right:80px;width:50px;height:50px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 28px rgba(37,211,102,.4);z-index:997;text-decoration:none;transition:all .3s}
+.wa:hover{transform:scale(1.12) rotate(-8deg)}
+#stb{position:fixed;bottom:30px;right:24px;width:46px;height:46px;background:var(--bg2);border:1px solid var(--gb);border-radius:50%;cursor:pointer;color:var(--amber);font-size:.92rem;display:none;align-items:center;justify-content:center;z-index:997;transition:all .3s}
+#stb.on{display:flex}#stb:hover{background:var(--teal-glow);border-color:var(--teal-l)}
+
+/* ═══════════════════════════════════════════════════
+   CHARITY SECTION (on charity.html preview card)
+═══════════════════════════════════════════════════ */
+.charity-card{background:linear-gradient(135deg,rgba(0,180,166,.1),rgba(245,158,11,.07));border:1px solid rgba(0,180,166,.2);border-radius:22px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.charity-card h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:14px}
+.charity-card h3 em{font-style:italic;color:var(--teal-l)}
+.charity-card p{color:var(--muted);font-size:.88rem;line-height:1.9;margin-bottom:22px}
+.charity-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.charity-imgs img{width:100%;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--gb);transition:transform .4s}
+.charity-imgs img:hover{transform:scale(1.04)}
+
+/* ═══════════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════════ */
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fl{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .75s var(--tr),transform .75s var(--tr)}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media(max-width:900px){
+  nav{padding:0 20px;top:0}#tb{display:none}
+  .nl{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg);border-bottom:1px solid var(--gb);padding:16px;gap:4px;backdrop-filter:blur(24px)}
+  .nl.open{display:flex}
+  #mbtn{display:flex}
+  .hw{grid-template-columns:1fr;padding:0 22px;gap:48px}
+  .hero-imgs{display:none}
+  .sec{padding:72px 22px}
+  .sg{grid-template-columns:1fr}
+  .tg{grid-template-columns:1fr}
+  .gg{columns:2}
+  .sg4{grid-template-columns:1fr 1fr}
+  .fg{grid-template-columns:1fr;gap:32px;padding:0 0 40px}
+  footer{padding:52px 22px 22px}
+  .charity-card{grid-template-columns:1fr}
+  .cta{padding:90px 22px}
+  #acc-panel{right:12px;width:250px}
+  .page-nav-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .pnc-icon{font-size:1.6rem}
+  .video-thumbnail{height:260px}
+  .showcase-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .sg-tall{grid-row:auto;grid-column:auto}
+  .sg-ov{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="curR"></div>
+<canvas id="cvs"></canvas>
+
+<!-- TTS BAR -->
+<div id="tts-bar"><div class="tts-pulse"></div><span id="tts-text">Reading aloud...</span><button onclick="stopTTS()" style="background:none;border:1px solid var(--coral);color:var(--coral);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.7rem;font-family:inherit">Stop</button></div>
+
+<!-- TOP BAR -->
+<div id="tb">
+  <div class="tb-l">
+    <a href="tel:+966500000000">📞 +966 50 000 0000</a>
+    <a href="/cdn-cgi/l/email-protection#f79f929b9b98b78796809b969492d98496">✉️ <span class="__cf_email__" data-cfemail="f9919c959596b989988e95989a9cd78a98">[email&#160;protected]</span></a>
+    <span style="color:var(--muted)">📍 Riyadh, Saudi Arabia</span>
+  </div>
+  <div class="tb-r">
+    <a href="https://instagram.com" target="_blank" class="tb-s" title="Instagram">📸</a>
+    <a href="https://twitter.com" target="_blank" class="tb-s" title="Twitter">🐦</a>
+    <a href="https://snapchat.com" target="_blank" class="tb-s" title="Snapchat">👻</a>
+    <a href="https://wa.me/966500000000" target="_blank" class="tb-s" title="WhatsApp">💬</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-in">
+    <a href="index.html" class="logo" aria-label="PawLace Home">
+      <div class="logo-mark">🐾</div>
+      <div>PawLace<span class="logo-sub">Animal Hotel</span></div>
+    </a>
+    <ul class="nl" id="nl" role="menubar">
+      <li role="none"><a href="index.html" class="active" role="menuitem">Home</a></li>
+      <li role="none">
+        <a href="about.html" role="menuitem" aria-haspopup="true">About ▾</a>
+        <div class="dd" role="menu" aria-label="About submenu">
+          <a href="about.html" role="menuitem">🏨 Our Story</a>
+          <a href="about.html" role="menuitem">👥 Our Team</a>
+          <a href="about.html" role="menuitem">🏆 Certifications</a>
+        </div>
+      </li>
+      <li role="none">
+        <a href="services.html" role="menuitem" aria-haspopup="true">Services ▾</a>
+        <div class="dd" role="menu" aria-label="Services submenu">
+          <a href="services.html" role="menuitem">✂️ Grooming</a>
+          <a href="services.html" role="menuitem">🏥 Veterinary Care</a>
+          <a href="services.html" role="menuitem">🌲 Walking</a>
+          <a href="services.html" role="menuitem">📹 Monitoring</a>
+          <a href="services.html" role="menuitem">🚗 Transport</a>
+        </div>
+      </li>
+      <li role="none">
+        <a href="packages.html" role="menuitem" aria-haspopup="true">Pricing ▾</a>
+        <div class="dd" role="menu" aria-label="Pricing submenu">
+          <a href="packages.html" role="menuitem">☀️ Day Package — 35 SAR</a>
+          <a href="packages.html" role="menuitem">🥈 Classic — 60 SAR</a>
+          <a href="packages.html" role="menuitem">👑 Premium — 85 SAR</a>
+          <a href="packages.html" role="menuitem">✦ Custom</a>
+        </div>
+      </li>
+      <li role="none"><a href="gallery.html" role="menuitem">Gallery</a></li>
+      <li role="none"><a href="faq.html" role="menuitem">FAQ</a></li>
+      <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+      <li role="none"><a href="charity.html" role="menuitem">🤍 Charity</a></li>
+      <li role="none"><a href="booking.html" class="nav-book" role="menuitem">Book Now 🐾</a></li>
+    </ul>
+    <button id="mbtn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero section">
+  <div class="hero-bg" role="img" aria-label="Happy dog at PawLace hotel"></div>
+  <div class="hero-blob"></div><div class="hero-blob2"></div>
+  <div class="hw">
+    <div>
+      <div class="hero-lbl">✦ Premium Pet Hotel</div>
+      <h1>Where Pets Stay<br><em>Like Royalty</em></h1>
+      <p class="hero-p">PawLace is Riyadh's premier luxury pet hotel. 24/7 veterinary care, daily forest walks, and live-stream monitoring — because your pet deserves the very best.</p>
+      <div class="hero-btns">
+        <a href="booking.html" class="btn-fill">🐾 Book Now</a>
+        <a href="services.html" class="btn-line">Explore Services →</a>
+      </div>
+      <div class="hero-pills">
+        <div class="hp"><span class="dot"></span>24/7 Vet Care</div>
+        <div class="hp"><span class="dot"></span>Live Camera</div>
+        <div class="hp"><span class="dot"></span>Luxury Rooms</div>
+        <div class="hp"><span class="dot"></span>Daily Walks</div>
+      </div>
+    </div>
+    <div class="hero-imgs">
+      <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=700&q=85" alt="Happy golden labrador" class="hero-img-main" onclick="lb('https://images.unsplash.com/photo-1552053831-71594a27632d?w=1200&q=90','Max — Golden Labrador')" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=85" alt="Elegant cat" class="hero-img-sm" onclick="lb('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=1200&q=90','Luna — Persian Cat')" tabindex="0">
+      <div class="hero-tag"><div class="v">1200+</div><div class="l">Happy pets<br>trust us</div></div>
+    </div>
+  </div>
+  <div class="sh" aria-hidden="true"><span>Scroll</span><div class="sline"></div></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" aria-label="Services marquee" aria-hidden="true">
+  <div class="mq-t">
+    <div class="mq-i">✂️ Grooming<div class="mq-d"></div>🏥 Veterinary 24/7<div class="mq-d"></div>🌲 Forest Walks<div class="mq-d"></div>📹 Live Monitoring<div class="mq-d"></div>🚗 Home Pickup<div class="mq-d"></div>🛏️ Luxury Rooms<div class="mq-d"></div>⭐ Premium Care<div class="mq-d"></div>🤍 Charity Partner<div class="mq-d"></div></div>
+    <div class="mq-i">✂️ Grooming<div class="mq-d"></div>🏥 Veterinary 24/7<div class="mq-d"></div>🌲 Forest Walks<div class="mq-d"></div>📹 Live Monitoring<div class="mq-d"></div>🚗 Home Pickup<div class="mq-d"></div>🛏️ Luxury Rooms<div class="mq-d"></div>⭐ Premium Care<div class="mq-d"></div>🤍 Charity Partner<div class="mq-d"></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE NAVIGATION BUTTONS
+══════════════════════════════════════════ -->
+<section style="padding:72px 52px;background:var(--bg2);position:relative;z-index:2;border-top:1px solid var(--gb);border-bottom:1px solid var(--gb)">
+  <div style="max-width:1380px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:44px">
+      <div class="eyebrow rv">Explore PawLace</div>
+      <h2 class="ttl rv" style="text-align:center">Everything You Need, <em>One Click Away</em></h2>
+    </div>
+    <div class="page-nav-grid rv">
+      <a href="about.html" class="page-nav-card">
+        <div class="pnc-icon">🏨</div>
+        <div class="pnc-title">About Us</div>
+        <div class="pnc-desc">Our story, team &amp; certifications</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="services.html" class="page-nav-card">
+        <div class="pnc-icon">✂️</div>
+        <div class="pnc-title">Our Services</div>
+        <div class="pnc-desc">Grooming, vet care, walks &amp; more</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="packages.html" class="page-nav-card">
+        <div class="pnc-icon">💎</div>
+        <div class="pnc-title">Pricing</div>
+        <div class="pnc-desc">Packages from 35 SAR/night</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="gallery.html" class="page-nav-card">
+        <div class="pnc-icon">📸</div>
+        <div class="pnc-title">Gallery</div>
+        <div class="pnc-desc">Photos of our happy guests</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="faq.html" class="page-nav-card">
+        <div class="pnc-icon">❓</div>
+        <div class="pnc-title">FAQ</div>
+        <div class="pnc-desc">Common questions answered</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="contact.html" class="page-nav-card">
+        <div class="pnc-icon">📞</div>
+        <div class="pnc-title">Contact</div>
+        <div class="pnc-desc">Get in touch with our team</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="charity.html" class="page-nav-card pnc-charity">
+        <div class="pnc-icon">🤍</div>
+        <div class="pnc-title">Charity</div>
+        <div class="pnc-desc">Help shelter animals in need</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+      <a href="booking.html" class="page-nav-card pnc-book">
+        <div class="pnc-icon">🐾</div>
+        <div class="pnc-title">Book Now</div>
+        <div class="pnc-desc">Reserve your pet's luxury stay</div>
+        <div class="pnc-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     INTRO VIDEO SECTION
+══════════════════════════════════════════ -->
+<section style="padding:96px 52px;background:var(--bg);position:relative;z-index:2">
+  <div style="max-width:1380px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow rv">Watch &amp; Discover</div>
+      <h2 class="ttl rv" style="text-align:center">A Peek Inside <em>PawLace</em></h2>
+      <p class="sub rv" style="margin:0 auto;text-align:center;max-width:560px">See the luxury suites, happy pets, expert staff, and the love we put into every single stay.</p>
+    </div>
+    <div class="rv" style="position:relative;max-width:900px;margin:0 auto">
+      <!-- Video container with play overlay -->
+      <div class="video-wrap" id="video-wrap">
+        <div class="video-thumbnail" id="vid-thumb" onclick="playVideo()" style="cursor:pointer">
+          <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1200&q=85" alt="PawLace hotel preview" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div class="vid-overlay">
+            <div class="play-btn" aria-label="Play introduction video">
+              <div class="play-icon">▶</div>
+            </div>
+            <div class="vid-badge">🎬 PawLace Introduction</div>
+          </div>
+        </div>
+        <video id="intro-video" style="display:none;width:100%;border-radius:22px;border:1px solid var(--gb)" controls autoplay>
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          <!-- Fallback: embed a real YouTube video iframe instead -->
+        </video>
+      </div>
+      <!-- Video stats below -->
+      <div style="display:flex;justify-content:center;gap:40px;margin-top:28px;flex-wrap:wrap">
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--amber);font-weight:700">3 min</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px">Video Duration</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--amber);font-weight:700">5★</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px">Rated by Families</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--amber);font-weight:700">100%</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:4px">Recommended</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHOTO SHOWCASE SECTION
+══════════════════════════════════════════ -->
+<section style="padding:96px 52px;background:var(--bg2);position:relative;z-index:2">
+  <div style="max-width:1380px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow rv">Our World</div>
+      <h2 class="ttl rv" style="text-align:center">Life at <em>PawLace</em></h2>
+      <p class="sub rv" style="margin:0 auto;text-align:center;max-width:520px">Every corner of PawLace is designed with love — for the animals who stay and the families who trust us.</p>
+    </div>
+    <!-- Masonry photo grid -->
+    <div class="showcase-grid rv">
+      <!-- Large left -->
+      <div class="sg-item sg-tall" onclick="lb('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&q=90','Play Time — Daily Activities')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&q=85" alt="Dogs playing at PawLace">
+        <div class="sg-ov"><div class="sg-label">🎾 Play Time</div></div>
+      </div>
+      <!-- Top right stack -->
+      <div class="sg-item" onclick="lb('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1200&q=90','Grooming Salon')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=700&q=85" alt="Dog grooming session">
+        <div class="sg-ov"><div class="sg-label">✂️ Grooming Salon</div></div>
+      </div>
+      <div class="sg-item" onclick="lb('https://images.unsplash.com/photo-1574158622682-e40e69881006?w=1200&q=90','Luna — British Shorthair')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=700&q=85" alt="Cat relaxing at PawLace">
+        <div class="sg-ov"><div class="sg-label">😴 Relaxation Suite</div></div>
+      </div>
+      <!-- Bottom row -->
+      <div class="sg-item" onclick="lb('https://images.unsplash.com/photo-1560807707-8cc77767d783?w=1200&q=90','Veterinary Check-Up')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=700&q=85" alt="Vet care at PawLace">
+        <div class="sg-ov"><div class="sg-label">🏥 Vet Care</div></div>
+      </div>
+      <div class="sg-item" onclick="lb('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=1200&q=90','Rocky — Black Labrador')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=700&q=85" alt="Black labrador at PawLace">
+        <div class="sg-ov"><div class="sg-label">🐕 Happy Guests</div></div>
+      </div>
+      <div class="sg-item" onclick="lb('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&q=90','Forest Walk — Daily Adventure')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=700&q=85" alt="Dogs on forest walk">
+        <div class="sg-ov"><div class="sg-label">🌲 Forest Walks</div></div>
+      </div>
+      <div class="sg-item" onclick="lb('https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=1200&q=90','Rest &amp; Relaxation')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=700&q=85" alt="Pet resting at PawLace">
+        <div class="sg-ov"><div class="sg-label">🛏️ Luxury Suites</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px" class="rv">
+      <a href="gallery.html" class="btn-line">View Full Gallery →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" aria-label="Our Services" style="background:var(--bg)">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow rv">Our Services</div>
+      <h2 class="ttl rv" style="text-align:center">Everything Your Pet <em>Deserves</em></h2>
+    </div>
+    <div class="sg" role="list">
+      <div class="sc rv" role="listitem" tabindex="0" aria-label="Grooming salon service"><div class="sc-n">01</div><span class="sc-i" aria-hidden="true">✂️</span><h3>Grooming &amp; Spa</h3><p>Professional cutting, bathing, and nail trimming by certified specialists.</p><div class="sc-m" aria-hidden="true">Details →</div></div>
+      <div class="sc rv d1" role="listitem" tabindex="0" aria-label="24/7 veterinary care"><div class="sc-n">02</div><span class="sc-i" aria-hidden="true">🏥</span><h3>24/7 Veterinary Care</h3><p>A team of veterinarians available around the clock to ensure your pet's health.</p><div class="sc-m" aria-hidden="true">Details →</div></div>
+      <div class="sc rv d2" role="listitem" tabindex="0" aria-label="Forest walking service"><div class="sc-n">03</div><span class="sc-i" aria-hidden="true">🌲</span><h3>Forest Walks</h3><p>Supervised daily walks in safe natural green environments with trained handlers.</p><div class="sc-m" aria-hidden="true">Details →</div></div>
+      <div class="sc rv" role="listitem" tabindex="0" aria-label="Luxury air-conditioned rooms"><div class="sc-n">04</div><span class="sc-i" aria-hidden="true">🌡️</span><h3>Luxury Suites</h3><p>Elegant rooms with smart climate control, TV, and premium bedding.</p><div class="sc-m" aria-hidden="true">Details →</div></div>
+      <div class="sc rv d1" role="listitem" tabindex="0" aria-label="Live camera monitoring"><div class="sc-n">05</div><span class="sc-i" aria-hidden="true">📹</span><h3>Live Monitoring</h3><p>24/7 surveillance with the ability to watch your pet from your phone anytime.</p><div class="sc-m" aria-hidden="true">Details →</div></div>
+      <div class="sc rv d2" role="listitem" tabindex="0" aria-label="Home pickup and delivery"><div class="sc-n">06</div><span class="sc-i" aria-hidden="true">🚗</span><h3>Home Pickup</h3><p>We come to your door and return your pet in our dedicated, safe vehicles.</p><div class="sc-m" aria-hidden="true">Details →</div></div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="rv"><a href="services.html" class="btn-line">View All Services →</a></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" role="region" aria-label="Key statistics">
+  <div class="sg4">
+    <div class="st rv"><div class="sn" data-count="1200" data-s="+">0</div><div class="sl2">Happy pets trust us</div></div>
+    <div class="st rv d1"><div class="sn" data-count="8" data-s=" yrs">0</div><div class="sl2">Years of excellence</div></div>
+    <div class="st rv d2"><div class="sn" data-count="15" data-s="+">0</div><div class="sl2">Expert veterinarians</div></div>
+    <div class="st rv d3"><div class="sn" data-count="98" data-s="%">0</div><div class="sl2">Customer satisfaction</div></div>
+  </div>
+</div>
+
+<!-- GALLERY PREVIEW -->
+<section class="sec" style="background:var(--bg)" aria-label="Photo gallery preview">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow rv">Gallery</div>
+      <h2 class="ttl rv" style="text-align:center">Unforgettable <em>Moments</em></h2>
+    </div>
+    <div class="gg rv">
+      <div class="gi" onclick="lb('https://images.unsplash.com/photo-1552053831-71594a27632d?w=900&q=85','Max — Golden Labrador')" tabindex="0" role="button" aria-label="View photo of Max the Golden Labrador"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=500&q=80" alt="Max the Golden Labrador" loading="lazy"><div class="gov"><div class="gn">Max</div><div class="gb2">Golden Labrador</div></div><div class="gz" aria-hidden="true">🔍</div></div>
+      <div class="gi" onclick="lb('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=900&q=85','Luna — Persian Cat')" tabindex="0" role="button" aria-label="View photo of Luna the Persian Cat"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&q=80" alt="Luna the Persian Cat" loading="lazy"><div class="gov"><div class="gn">Luna</div><div class="gb2">Persian Cat</div></div><div class="gz" aria-hidden="true">🔍</div></div>
+      <div class="gi" onclick="lb('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=85','Forest Walk Time')" tabindex="0" role="button" aria-label="View photo of forest walk"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=500&q=80" alt="Pets on a forest walk" loading="lazy"><div class="gov"><div class="gn">Forest Time</div><div class="gb2">Daily Walk</div></div><div class="gz" aria-hidden="true">🔍</div></div>
+      <div class="gi" onclick="lb('https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=900&q=85','Bella — Poodle')" tabindex="0" role="button" aria-label="View photo of Bella the Poodle"><img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=500&q=80" alt="Bella the Poodle" loading="lazy"><div class="gov"><div class="gn">Bella</div><div class="gb2">Poodle</div></div><div class="gz" aria-hidden="true">🔍</div></div>
+    </div>
+    <div style="text-align:center;margin-top:40px" class="rv"><a href="gallery.html" class="btn-line">Full Gallery →</a></div>
+  </div>
+</section>
+
+<!-- CHARITY PREVIEW -->
+<section class="sec" style="background:var(--bg2)" aria-label="Charity program">
+  <div class="wrap">
+    <div class="charity-card rv">
+      <div>
+        <div class="eyebrow">Give Back</div>
+        <h3>PawLace <em>Cares</em></h3>
+        <p>For every booking, we donate a meal to a shelter animal. We've partnered with local shelters to rescue, rehome, and care for animals in need across Saudi Arabia.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="charity.html" class="btn-teal">🤍 Learn More</a>
+          <a href="booking.html" class="btn-line">Book &amp; Give Back</a>
+        </div>
+      </div>
+      <div class="charity-imgs">
+        <img src="https://images.unsplash.com/photo-1522276498395-f4f68f7f8454?w=400&q=80" alt="Rescued dog at shelter" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=400&q=80" alt="Cat being cared for" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="Dogs playing at shelter" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1516132006923-6cf348e5dee2?w=400&q=80" alt="Volunteer with animals" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" style="background:var(--bg)" aria-label="Customer reviews">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow rv">Reviews</div>
+      <h2 class="ttl rv" style="text-align:center">What Our <em>Pet Families</em> Say</h2>
+    </div>
+    <div class="tg" id="testimonials-grid">
+      <div class="tc rv"><span class="tq" aria-hidden="true">"</span><div class="ts" aria-label="5 stars">★★★★★</div><p class="tt">An exceptional experience from start to finish. My dog came back happy and the daily photos gave me complete peace of mind. I won't go anywhere else!</p><div class="tw"><div class="ta" aria-hidden="true">👩</div><div><div class="tn">Sara Al-Ahmad</div><div class="tr2">Siberian Husky owner</div></div></div></div>
+      <div class="tc rv d1"><span class="tq" aria-hidden="true">"</span><div class="ts" aria-label="5 stars">★★★★★</div><p class="tt">The vet team is incredibly professional. My cat had allergies and they handled it with the highest care — as if she were their own pet.</p><div class="tw"><div class="ta" aria-hidden="true">👨</div><div><div class="tn">Mohammed Al-Zahrani</div><div class="tr2">Persian Cat owner</div></div></div></div>
+      <div class="tc rv d2"><span class="tq" aria-hidden="true">"</span><div class="ts" aria-label="5 stars">★★★★★</div><p class="tt">From our first visit, we became regulars. Clean rooms, wonderful staff, and my dog loves coming here more than home!</p><div class="tw"><div class="ta" aria-hidden="true">👩</div><div><div class="tn">Reem Al-Otaibi</div><div class="tr2">Miniature Poodle owner</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" aria-label="Call to action">
+  <div class="cta-bg"></div><div class="cg1" aria-hidden="true"></div><div class="cg2" aria-hidden="true"></div>
+  <div class="ci">
+    <h2 class="rv">Ready to Give Your Pet<br><em>The Best Stay?</em></h2>
+    <p class="rv d1">Contact us and reserve your pet's place at the finest luxury pet hotel in Riyadh.</p>
+    <div class="cb rv d2">
+      <a href="booking.html" class="btn-fill">🐾 Book Now</a>
+      <a href="contact.html" class="btn-line">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="fg">
+    <div class="fb">
+      <a href="index.html" class="logo" aria-label="PawLace Home"><div class="logo-mark">🐾</div><div>PawLace<span class="logo-sub">Animal Hotel</span></div></a>
+      <p>A luxury hotel specializing in pet care. Premium environment, 24/7 veterinary care, and unmatched services.</p>
+      <div class="fs">
+        <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram" aria-label="Follow us on Instagram">📸</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter" aria-label="Follow us on Twitter">🐦</a>
+        <a href="https://snapchat.com" target="_blank" rel="noopener" title="Snapchat" aria-label="Follow us on Snapchat">👻</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" title="TikTok" aria-label="Follow us on TikTok">🎵</a>
+        <a href="https://wa.me/966500000000" target="_blank" rel="noopener" title="WhatsApp" aria-label="Chat on WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="fc"><h4>Navigation</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="charity.html">🤍 Charity</a></div>
+    <div class="fc"><h4>Packages</h4><a href="packages.html">Day Package</a><a href="packages.html">Classic</a><a href="packages.html">Premium</a><a href="packages.html">Custom</a></div>
+    <div class="fc"><h4>Contact</h4><a href="tel:+966500000000">📞 +966 50 000 0000</a><a href="/cdn-cgi/l/email-protection#650d0009090a25150412090406004b1604">✉️ <span class="__cf_email__" data-cfemail="e189848d8d8ea19180968d808284cf9280">[email&#160;protected]</span></a><a href="contact.html">📍 Riyadh</a><a href="booking.html">🐾 Book Now</a></div>
+  </div>
+  <div class="fbot"><span>© 2025 PawLace Animal Hotel — All Rights Reserved</span><div class="fl"><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="rating.html">⭐ Rate Us</a></div></div>
+</footer>
+
+
+<!-- LIGHTBOX -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image lightbox" onclick="if(event.target===this)lbC()">
+  <button class="lb-nav" id="lb-prev" onclick="lbNav(-1)" aria-label="Previous image">‹</button>
+  <button id="lb-x" onclick="lbC()" aria-label="Close lightbox">✕</button>
+  <img id="lb-img" src="" alt="">
+  <div id="lb-cap"></div>
+  <button class="lb-nav" id="lb-next" onclick="lbNav(1)" aria-label="Next image">›</button>
+</div>
+
+<!-- ACCESSIBILITY PANEL -->
+<button id="acc-btn" onclick="toggleAcc()" aria-label="Accessibility options" title="Accessibility">♿</button>
+<div id="acc-panel" role="region" aria-label="Accessibility controls">
+  <h3>Accessibility</h3>
+  <div class="acc-row">
+    <label>Theme</label>
+    <div class="acc-ctrl">
+      <button class="acc-btn-sm active" id="btn-dark" onclick="setTheme('dark')" title="Dark mode" aria-pressed="true">🌙</button>
+      <button class="acc-btn-sm" id="btn-light" onclick="setTheme('light')" title="Light mode" aria-pressed="false">☀️</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <label>Contrast</label>
+    <div class="acc-ctrl">
+      <button class="acc-btn-sm" id="btn-contrast" onclick="toggleContrast()" title="High contrast" aria-pressed="false">◑</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <label>Text Size</label>
+    <div class="acc-ctrl">
+      <button class="acc-btn-sm" onclick="changeFont(-1)" title="Decrease font size" aria-label="Decrease text size">A−</button>
+      <button class="acc-btn-sm" onclick="changeFont(0)" title="Reset font size" aria-label="Reset text size">A</button>
+      <button class="acc-btn-sm" onclick="changeFont(1)" title="Increase font size" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <label>Rotation</label>
+    <div class="acc-ctrl">
+      <button class="acc-btn-sm" onclick="rotate(-90)" title="Rotate left" aria-label="Rotate page left">↺</button>
+      <button class="acc-btn-sm" onclick="rotate(0)" title="Reset rotation" aria-label="Reset rotation">↕</button>
+      <button class="acc-btn-sm" onclick="rotate(90)" title="Rotate right" aria-label="Rotate page right">↻</button>
+    </div>
+  </div>
+  <div class="acc-divider"></div>
+  <div class="acc-row">
+    <label>Read Aloud</label>
+    <div class="acc-ctrl">
+      <button class="acc-btn-sm" id="btn-tts" onclick="toggleTTS()" title="Text to speech" aria-label="Toggle text to speech">🔊</button>
+    </div>
+  </div>
+  <div class="acc-divider"></div>
+  <div class="acc-row">
+    <label>Language</label>
+    <div class="acc-ctrl">
+      <button class="acc-btn-sm active" id="btn-en" onclick="setLang('en')" aria-label="English" title="English">EN</button>
+      <button class="acc-btn-sm" id="btn-ar" onclick="setLang('ar')" aria-label="Arabic" title="Arabic">AR</button>
+    </div>
+  </div>
+</div>
+
+<!-- RATING FAB -->
+<button id="rate-fab" onclick="openRating()" aria-label="Rate PawLace" title="Rate us!">⭐</button>
+
+<!-- RATING MODAL -->
+<div id="rate-modal" role="dialog" aria-modal="true" aria-label="Rating and reviews">
+  <div class="rm-box">
+    <button class="rm-close" onclick="closeRating()" aria-label="Close rating">✕</button>
+    <div class="rm-title">Rate PawLace 🐾</div>
+    <p class="rm-sub">Your feedback helps us give every pet the best experience</p>
+    <div class="stars-row" id="star-row" role="group" aria-label="Star rating">
+      <span class="star" data-val="1" onclick="setStar(1)" tabindex="0" role="radio" aria-checked="false" aria-label="1 star">★</span>
+      <span class="star" data-val="2" onclick="setStar(2)" tabindex="0" role="radio" aria-checked="false" aria-label="2 stars">★</span>
+      <span class="star" data-val="3" onclick="setStar(3)" tabindex="0" role="radio" aria-checked="false" aria-label="3 stars">★</span>
+      <span class="star" data-val="4" onclick="setStar(4)" tabindex="0" role="radio" aria-checked="false" aria-label="4 stars">★</span>
+      <span class="star" data-val="5" onclick="setStar(5)" tabindex="0" role="radio" aria-checked="false" aria-label="5 stars">★</span>
+    </div>
+    <input class="rm-name" id="rm-name" type="text" placeholder="Your name (optional)" aria-label="Your name">
+    <textarea class="rm-comment" id="rm-comment" placeholder="Share your experience with PawLace..." aria-label="Your review"></textarea>
+    <button class="btn-fill" style="width:100%;justify-content:center;border:none" onclick="submitReview()">Submit Review 🐾</button>
+    <div id="reviews-list" aria-live="polite" aria-label="User reviews"></div>
+  </div>
+</div>
+
+<!-- TRANSLATE MODAL -->
+<div id="tr-modal" role="dialog" aria-modal="true" aria-label="Language selection">
+  <div class="tr-box">
+    <h3>🌐 Language / اللغة</h3>
+    <p>Choose your preferred language for PawLace</p>
+    <div class="tr-langs">
+      <button class="tr-lang active" id="tl-en" onclick="setLang('en')">🇬🇧 English</button>
+      <button class="tr-lang" id="tl-ar" onclick="setLang('ar')">🇸🇦 العربية</button>
+    </div>
+    <button class="btn-line" style="width:100%;justify-content:center" onclick="closeTrModal()">Continue</button>
+  </div>
+</div>
+
+<!-- FLOAT BUTTONS -->
+<a href="https://wa.me/966500000000" target="_blank" rel="noopener" class="wa" title="WhatsApp" aria-label="Chat on WhatsApp">💬</a>
+<button id="stb" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ════════════════════════════════════════════════════
+   CURSOR
+════════════════════════════════════════════════════ */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+document.addEventListener('mousemove',e=>{
+  cur.style.cssText=`left:${e.clientX-5}px;top:${e.clientY-5}px`;
+  setTimeout(()=>{curR.style.cssText=`left:${e.clientX-18}px;top:${e.clientY-18}px`},70);
+});
+
+/* ════════════════════════════════════════════════════
+   CANVAS PARTICLES
+════════════════════════════════════════════════════ */
+const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+const rz=()=>{cvs.width=innerWidth;cvs.height=innerHeight};rz();
+window.addEventListener('resize',rz);
+class P{constructor(){this.r()}r(){this.x=Math.random()*cvs.width;this.y=Math.random()*cvs.height;this.s=Math.random()*1.2+.3;this.vx=(Math.random()-.5)*.22;this.vy=-(Math.random()*.3+.08);this.a=Math.random()*.3+.05;this.life=0;this.max=Math.random()*280+180}u(){this.x+=this.vx;this.y+=this.vy;this.life++;if(this.life>this.max||this.y<-10)this.r()}d(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(0,180,166,${this.a})`;ctx.fill()}}
+const ps=Array.from({length:85},()=>new P());
+(function loop(){ctx.clearRect(0,0,cvs.width,cvs.height);ps.forEach(p=>{p.u();p.d()});requestAnimationFrame(loop)})();
+
+/* ════════════════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════════════════ */
+const ob=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ob.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+
+/* ════════════════════════════════════════════════════
+   STATS COUNTER
+════════════════════════════════════════════════════ */
+const ob2=new IntersectionObserver(en=>{en.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count,s=el.dataset.s||'';let c=0,step=t/60;const i=setInterval(()=>{c+=step;if(c>=t){c=t;clearInterval(i)}el.textContent=Math.floor(c).toLocaleString()+s},28);ob2.unobserve(el)})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>ob2.observe(el));
+
+/* ════════════════════════════════════════════════════
+   SCROLL BACK TO TOP
+════════════════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{document.getElementById('stb').classList.toggle('on',scrollY>300)});
+
+/* ════════════════════════════════════════════════════
+   MOBILE MENU
+════════════════════════════════════════════════════ */
+function toggleMenu(){
+  const nl=document.getElementById('nl'),mb=document.getElementById('mbtn');
+  const open=nl.classList.toggle('open');
+  mb.setAttribute('aria-expanded',open);
+  mb.textContent=open?'✕':'☰';
+}
+
+/* ════════════════════════════════════════════════════
+   LIGHTBOX (with navigation)
+════════════════════════════════════════════════════ */
+let lbImages=[];let lbIdx=0;
+function lb(src,cap){
+  // Collect all gallery images on the page
+  lbImages=Array.from(document.querySelectorAll('.gi img')).map(img=>({
+    src:img.parentElement.getAttribute('onclick').match(/'([^']+)'/)[1],
+    cap:img.parentElement.querySelector('.gn')?.textContent||img.alt
+  }));
+  lbIdx=lbImages.findIndex(i=>i.src===src);
+  if(lbIdx<0){lbImages=[{src,cap}];lbIdx=0;}
+  showLb(lbIdx);
+  document.getElementById('lb').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function showLb(idx){
+  const item=lbImages[idx];
+  document.getElementById('lb-img').src=item.src;
+  document.getElementById('lb-img').alt=item.cap;
+  document.getElementById('lb-cap').textContent=item.cap;
+}
+function lbNav(dir){
+  lbIdx=(lbIdx+dir+lbImages.length)%lbImages.length;showLb(lbIdx);
+}
+function lbC(){document.getElementById('lb').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){lbC();closeRating();}
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+});
+
+
+/* ════════════════════════════════════════════════════
+   ACCESSIBILITY — THEME
+════════════════════════════════════════════════════ */
+let currentTheme='dark';
+function setTheme(t){
+  currentTheme=t;
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btn-dark').classList.toggle('active',t==='dark');
+  document.getElementById('btn-dark').setAttribute('aria-pressed',t==='dark');
+  document.getElementById('btn-light').classList.toggle('active',t==='light');
+  document.getElementById('btn-light').setAttribute('aria-pressed',t==='light');
+  localStorage.setItem('pl-theme',t);
+}
+
+/* ════════════════════════════════════════════════════
+   ACCESSIBILITY — CONTRAST
+════════════════════════════════════════════════════ */
+let highContrast=false;
+function toggleContrast(){
+  highContrast=!highContrast;
+  document.documentElement.setAttribute('data-contrast',highContrast?'high':'normal');
+  document.getElementById('btn-contrast').classList.toggle('active',highContrast);
+  document.getElementById('btn-contrast').setAttribute('aria-pressed',highContrast);
+  localStorage.setItem('pl-contrast',highContrast);
+}
+
+/* ════════════════════════════════════════════════════
+   ACCESSIBILITY — FONT SIZE
+════════════════════════════════════════════════════ */
+let fontScale=1;
+function changeFont(dir){
+  if(dir===0){fontScale=1;}
+  else{fontScale=Math.min(1.5,Math.max(.7,fontScale+dir*.1));}
+  document.documentElement.style.setProperty('--font-scale',fontScale);
+  document.body.style.fontSize=`calc(1rem * ${fontScale})`;
+}
+
+/* ════════════════════════════════════════════════════
+   ACCESSIBILITY — ROTATION
+════════════════════════════════════════════════════ */
+let currentRot=0;
+function rotate(deg){
+  if(deg===0){currentRot=0;}else{currentRot=(currentRot+deg)%360;}
+  document.documentElement.style.setProperty('--rotation',currentRot+'deg');
+  document.body.style.transform=`rotate(${currentRot}deg)`;
+}
+
+/* ════════════════════════════════════════════════════
+   ACCESSIBILITY — TEXT TO SPEECH
+════════════════════════════════════════════════════ */
+let ttsActive=false;let ttsUtterance=null;
+function toggleTTS(){
+  ttsActive=!ttsActive;
+  document.getElementById('btn-tts').classList.toggle('active',ttsActive);
+  if(!ttsActive){stopTTS();return;}
+  readPage();
+}
+function readPage(){
+  if(!ttsActive||!window.speechSynthesis)return;
+  stopTTS();
+  const text=document.body.innerText.replace(/\s+/g,' ').substring(0,3000);
+  ttsUtterance=new SpeechSynthesisUtterance(text);
+  ttsUtterance.lang=currentLang==='ar'?'ar-SA':'en-US';
+  ttsUtterance.rate=.9;
+  ttsUtterance.onstart=()=>{document.getElementById('tts-bar').classList.add('on');};
+  ttsUtterance.onend=()=>{document.getElementById('tts-bar').classList.remove('on');};
+  document.getElementById('tts-text').textContent=currentLang==='ar'?'جاري القراءة...':'Reading page aloud...';
+  window.speechSynthesis.speak(ttsUtterance);
+}
+function stopTTS(){
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  document.getElementById('tts-bar').classList.remove('on');
+}
+
+/* ════════════════════════════════════════════════════
+   ACCESSIBILITY — LANGUAGE / TRANSLATE
+════════════════════════════════════════════════════ */
+let currentLang='en';
+const translations={
+  en:{
+    heroLabel:'✦ Premium Pet Hotel',heroH1:'Where Pets Stay',heroH1em:'Like Royalty',
+    heroP:"PawLace is Riyadh's premier luxury pet hotel. 24/7 veterinary care, daily forest walks, and live-stream monitoring.",
+    bookBtn:'🐾 Book Now',servBtn:'Explore Services →',
+    servTitle:'Our Services',servSub:'Everything Your Pet',servSubEm:'Deserves',
+    navHome:'Home',navAbout:'About',navServices:'Services',navPricing:'Pricing',navGallery:'Gallery',navFaq:'FAQ',navContact:'Contact',navCharity:'🤍 Charity',navBook:'Book Now 🐾',
+    statsH1:'1200+',statsL1:'Happy pets trust us',statsH2:'8 yrs',statsL2:'Years of excellence',statsH3:'15+',statsL3:'Expert veterinarians',statsH4:'98%',statsL4:'Customer satisfaction',
+    galleryTitle:'Unforgettable',galleryTitleEm:'Moments',
+    reviewsTitle:'What Our',reviewsTitleEm:'Pet Families Say',
+    ctaH1:"Ready to Give Your Pet",ctaH1Em:"The Best Stay?",
+    charityTitle:'PawLace',charityTitleEm:'Cares',
+    charityP:'For every booking, we donate a meal to a shelter animal.',
+    footerDesc:'A luxury hotel specializing in pet care. Premium environment, 24/7 veterinary care.'
+  },
+  ar:{
+    heroLabel:'✦ فندق حيوانات فاخر',heroH1:'حيث تقيم حيواناتك',heroH1em:'كالملوك',
+    heroP:'بولايس هو أفضل فندق فاخر للحيوانات الأليفة في الرياض. رعاية بيطرية ٢٤/٧، جولات يومية، ومراقبة مباشرة.',
+    bookBtn:'🐾 احجز الآن',servBtn:'اكتشف خدماتنا ←',
+    servTitle:'خدماتنا',servSub:'كل ما تحتاجه',servSubEm:'حيواناتك',
+    navHome:'الرئيسية',navAbout:'عن الفندق',navServices:'خدماتنا',navPricing:'الأسعار',navGallery:'المعرض',navFaq:'الأسئلة',navContact:'تواصل',navCharity:'🤍 تبرعات',navBook:'احجز الآن 🐾',
+    statsH1:'١٢٠٠+',statsL1:'حيوان سعيد يثق بنا',statsH2:'٨ سنوات',statsL2:'من الخبرة والتميز',statsH3:'١٥+',statsL3:'طبيب بيطري متخصص',statsH4:'٩٨٪',statsL4:'نسبة رضا العملاء',
+    galleryTitle:'لحظات',galleryTitleEm:'لا تُنسى',
+    reviewsTitle:'ماذا يقول',reviewsTitleEm:'أصحاب حيواناتنا',
+    ctaH1:'هل أنت مستعد لمنح',ctaH1Em:'حيوانك أفضل إقامة؟',
+    charityTitle:'بولايس',charityTitleEm:'تهتم',
+    charityP:'مقابل كل حجز، نتبرع بوجبة لحيوان في ملجأ.',
+    footerDesc:'فندق متخصص برعاية الحيوانات الأليفة. بيئة فاخرة ورعاية بيطرية ٢٤/٧.'
+  }
+};
+function setLang(lang){
+  currentLang=lang;
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.getElementById('btn-ar').classList.toggle('active',lang==='ar');
+  document.getElementById('tl-en').classList.toggle('active',lang==='en');
+  document.getElementById('tl-ar').classList.toggle('active',lang==='ar');
+  document.documentElement.lang=lang;
+  document.body.classList.toggle('lang-ar',lang==='ar');
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const t=translations[lang];
+  // Apply translations
+  const apply=(sel,text)=>{const el=document.querySelector(sel);if(el)el.textContent=text;};
+  const applyHTML=(sel,html)=>{const el=document.querySelector(sel);if(el)el.innerHTML=html;};
+  apply('.hero-lbl',t.heroLabel);
+  const h1=document.querySelector('.hero h1');
+  if(h1)h1.innerHTML=t.heroH1+'<br><em>'+t.heroH1em+'</em>';
+  apply('.hero-p',t.heroP);
+  closeTrModal();
+  localStorage.setItem('pl-lang',lang);
+}
+function closeTrModal(){document.getElementById('tr-modal').classList.remove('on')}
+
+/* ════════════════════════════════════════════════════
+   ACC PANEL TOGGLE
+════════════════════════════════════════════════════ */
+function toggleAcc(){
+  const p=document.getElementById('acc-panel');
+  p.classList.toggle('open');
+  document.getElementById('acc-btn').setAttribute('aria-expanded',p.classList.contains('open'));
+}
+
+/* ════════════════════════════════════════════════════
+   RATING SYSTEM
+════════════════════════════════════════════════════ */
+let selectedStars=0;
+let reviews=JSON.parse(localStorage.getItem('pl-reviews')||'[]');
+function openRating(){
+  document.getElementById('rate-modal').classList.add('on');
+  document.body.style.overflow='hidden';
+  renderReviews();
+}
+function closeRating(){
+  document.getElementById('rate-modal').classList.remove('on');
+  document.body.style.overflow='';
+}
+function setStar(n){
+  selectedStars=n;
+  document.querySelectorAll('.star').forEach((s,i)=>{
+    s.classList.toggle('active',i<n);
+    s.setAttribute('aria-checked',i<n);
+  });
+}
+function submitReview(){
+  if(!selectedStars){alert('Please select a star rating!');return;}
+  const name=document.getElementById('rm-name').value.trim()||'Anonymous';
+  const comment=document.getElementById('rm-comment').value.trim();
+  if(!comment){alert('Please write a comment!');return;}
+  const rev={name,stars:selectedStars,comment,date:new Date().toLocaleDateString()};
+  reviews.unshift(rev);
+  localStorage.setItem('pl-reviews',JSON.stringify(reviews));
+  document.getElementById('rm-name').value='';
+  document.getElementById('rm-comment').value='';
+  setStar(0);selectedStars=0;
+  renderReviews();
+  // Add to testimonials
+  addTestimonial(rev);
+}
+function renderReviews(){
+  const list=document.getElementById('reviews-list');
+  if(!reviews.length){list.innerHTML='<p style="text-align:center;color:var(--muted);font-size:.82rem;padding:16px">No reviews yet. Be the first!</p>';return;}
+  list.innerHTML='<h4 style="font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:14px">Recent Reviews ('+reviews.length+')</h4>'+
+    reviews.slice(0,8).map(r=>`<div class="rv-card"><div class="rv-top"><div class="rv-name">${escHtml(r.name)}</div><div class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div></div><div class="rv-text">${escHtml(r.comment)}</div><div class="rv-date">${r.date}</div></div>`).join('');
+}
+function addTestimonial(rev){
+  const grid=document.getElementById('testimonials-grid');
+  if(!grid)return;
+  const el=document.createElement('div');
+  el.className='tc rv vis';
+  el.innerHTML=`<span class="tq" aria-hidden="true">"</span><div class="ts">${'★'.repeat(rev.stars)}</div><p class="tt">${escHtml(rev.comment)}</p><div class="tw"><div class="ta" aria-hidden="true">🐾</div><div><div class="tn">${escHtml(rev.name)}</div><div class="tr2">PawLace Guest</div></div></div>`;
+  grid.prepend(el);
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* ════════════════════════════════════════════════════
+   VIDEO PLAYER
+════════════════════════════════════════════════════ */
+function playVideo(){
+  const thumb=document.getElementById('vid-thumb');
+  const vid=document.getElementById('intro-video');
+  thumb.style.display='none';
+  vid.style.display='block';
+  vid.play().catch(()=>{
+    // Fallback: replace with YouTube embed
+    const wrap=document.getElementById('video-wrap');
+    wrap.innerHTML='<iframe style="width:100%;height:480px;border:none;border-radius:22px" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="PawLace Introduction Video"></iframe>';
+  });
+}
+
+/* ════════════════════════════════════════════════════
+   RESTORE SAVED PREFERENCES
+ ════════════════════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  const savedTheme=localStorage.getItem('pl-theme');
+  if(savedTheme)setTheme(savedTheme);
+  const savedContrast=localStorage.getItem('pl-contrast')==='true';
+  if(savedContrast)toggleContrast();
+  const savedLang=localStorage.getItem('pl-lang');
+  if(savedLang)setLang(savedLang);
+});
+</script>
+</body>
+</html>

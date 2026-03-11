@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PawLace • Rate Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0F1E;--bg2:#0F1729;--bg3:#141F38;--bg4:#1A2744;--teal:#00B4A6;--teal-l:#00D4C4;--teal-glow:rgba(0,180,166,.2);--amber:#F59E0B;--amber-l:#FCD34D;--amber-glow:rgba(245,158,11,.2);--coral:#FF6B6B;--sky:#7DD3FC;--text:#F0F4FF;--muted:rgba(240,244,255,.5);--glass:rgba(255,255,255,.04);--gb:rgba(255,255,255,.08);--nav-bg:rgba(10,15,30,.93);--card-bg:#0F1729;--card-hover:#141F38;--shadow:rgba(0,0,0,.5);--tr:cubic-bezier(.4,0,.2,1)}
+[data-theme="light"]{--bg:#F8FAFF;--bg2:#EEF2FF;--bg3:#E4EAFF;--bg4:#D9E3FF;--text:#0A0F1E;--muted:rgba(10,15,30,.55);--glass:rgba(0,0,0,.03);--gb:rgba(0,0,0,.1);--nav-bg:rgba(248,250,255,.95);--card-bg:#EEF2FF;--card-hover:#E4EAFF;--shadow:rgba(0,0,50,.15)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;min-height:100vh;transition:background .3s,color .3s}
+body.lang-ar{font-family:'Cairo',sans-serif;direction:rtl}
+#cur{width:10px;height:10px;background:var(--teal);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;mix-blend-mode:screen;transition:transform .12s}
+#curR{width:36px;height:36px;border:1.5px solid var(--teal-l);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transition:all .25s;opacity:.6}
+body:has(a:hover,button:hover) #cur{transform:scale(3.5);background:var(--amber-l)}
+body:has(a:hover,button:hover) #curR{transform:scale(1.4);border-color:var(--amber)}
+nav{position:sticky;top:0;z-index:900;padding:0 52px;background:var(--nav-bg);backdrop-filter:blur(28px);border-bottom:1px solid var(--gb)}
+.nav-in{max-width:1380px;margin:0 auto;height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--text);display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 16px var(--teal-glow)}
+.logo-sub{font-size:.45rem;letter-spacing:3px;text-transform:uppercase;color:var(--amber);display:block;margin-top:-4px}
+.nav-back{background:var(--glass);border:1px solid var(--gb);color:var(--muted);padding:8px 18px;border-radius:9px;text-decoration:none;font-size:.8rem;font-weight:600;transition:all .2s}
+.nav-back:hover{color:var(--amber);border-color:var(--amber)}
+.page-hero{background:var(--bg2);padding:80px 52px 60px;text-align:center;border-bottom:1px solid var(--gb);position:relative;overflow:hidden}
+.ph-blob{position:absolute;top:-20%;left:-5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,var(--amber-glow),transparent 65%);pointer-events:none}
+.ph-blob2{position:absolute;bottom:-20%;right:-5%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,var(--teal-glow),transparent 65%);pointer-events:none}
+.ph-inner{position:relative;z-index:2}
+.ph-lbl{display:inline-flex;align-items:center;gap:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--amber-l);padding:6px 18px;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.ph-inner h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;margin-bottom:14px}
+.ph-inner h1 em{font-style:italic;color:var(--amber)}
+.ph-inner p{color:var(--muted);font-size:.93rem;line-height:1.9;max-width:500px;margin:0 auto}
+.main-wrap{max-width:1100px;margin:0 auto;padding:72px 52px;display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+/* RATING FORM */
+.rate-form{background:var(--bg2);border:1px solid var(--gb);border-radius:22px;padding:40px;position:sticky;top:90px}
+.rate-form h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:8px}
+.rate-form p{color:var(--muted);font-size:.83rem;margin-bottom:24px;line-height:1.7}
+.stars-row{display:flex;gap:10px;margin-bottom:20px}
+.star{font-size:2.4rem;cursor:pointer;transition:all .2s;filter:grayscale(1);opacity:.4;user-select:none}
+.star.active,.star:hover{filter:none;opacity:1;transform:scale(1.18)}
+.star-label{font-size:.8rem;color:var(--muted);margin-bottom:18px;min-height:20px;transition:color .2s;font-style:italic}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;background:var(--bg3);border:1px solid var(--gb);border-radius:11px;padding:11px 14px;color:var(--text);font-family:inherit;font-size:.85rem;outline:none;transition:border .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal-l)}
+.field textarea{resize:vertical;min-height:95px}
+.field select{cursor:pointer}
+.field select option{background:var(--bg2)}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.cat-btn{background:var(--bg3);border:1px solid var(--gb);border-radius:9px;padding:9px;cursor:pointer;font-size:.78rem;text-align:center;transition:all .2s;font-family:inherit;color:var(--muted)}
+.cat-btn:hover,.cat-btn.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--text)}
+.btn-submit{background:linear-gradient(135deg,var(--amber),var(--amber-l));color:#0A0F1E;padding:13px;border-radius:10px;font-weight:800;font-size:.9rem;font-family:inherit;border:none;cursor:pointer;width:100%;transition:all .3s;box-shadow:0 6px 24px var(--amber-glow)}
+.btn-submit:hover{transform:translateY(-2px)}
+.success-msg{display:none;background:var(--teal-glow);border:1px solid rgba(0,180,166,.4);border-radius:12px;padding:14px;text-align:center;font-size:.84rem;color:var(--teal-l);margin-top:14px}
+.success-msg.on{display:block}
+/* REVIEWS SECTION */
+.reviews-section h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px}
+.reviews-section .meta{color:var(--muted);font-size:.83rem;margin-bottom:28px}
+/* OVERALL RATING */
+.overall-box{background:var(--bg2);border:1px solid var(--gb);border-radius:18px;padding:28px;margin-bottom:28px;display:flex;gap:32px;align-items:center}
+.overall-score{text-align:center;min-width:80px}
+.overall-num{font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:700;color:var(--amber);line-height:1}
+.overall-stars{font-size:1.1rem;color:var(--amber);margin:6px 0 4px}
+.overall-count{font-size:.72rem;color:var(--muted)}
+.bar-rows{flex:1}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{font-size:.76rem;color:var(--muted);width:20px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amber-l));border-radius:4px;transition:width .6s}
+.bar-count{font-size:.72rem;color:var(--muted);width:24px;text-align:right;flex-shrink:0}
+/* FILTER / SORT */
+.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{background:var(--bg3);border:1px solid var(--gb);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:.76rem;font-family:inherit;color:var(--muted);transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--text)}
+/* REVIEW CARDS */
+.rv-card{background:var(--card-bg);border:1px solid var(--gb);border-radius:16px;padding:22px;margin-bottom:16px;transition:all .3s}
+.rv-card:hover{border-color:rgba(0,180,166,.3);transform:translateY(-2px)}
+.rv-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:12px}
+.rv-author{display:flex;align-items:center;gap:12px}
+.rv-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal-glow),var(--bg4));border:1px solid rgba(0,180,166,.3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.rv-name{font-weight:700;font-size:.84rem;margin-bottom:2px}
+.rv-pet{font-size:.72rem;color:var(--muted)}
+.rv-rating{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rv-stars{color:var(--amber);font-size:.85rem}
+.rv-date{font-size:.68rem;color:var(--muted)}
+.rv-category{display:inline-flex;background:var(--bg3);border:1px solid var(--gb);border-radius:20px;padding:3px 10px;font-size:.68rem;color:var(--muted);margin-bottom:10px}
+.rv-text{font-size:.83rem;color:var(--muted);line-height:1.75;font-weight:300}
+.rv-helpful{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--gb)}
+.rv-helpful span{font-size:.72rem;color:var(--muted)}
+.helpful-btn{background:none;border:1px solid var(--gb);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:.72rem;color:var(--muted);transition:all .2s;font-family:inherit}
+.helpful-btn:hover{border-color:var(--teal-l);color:var(--teal-l)}
+.no-reviews{text-align:center;padding:48px;color:var(--muted);font-size:.88rem}
+.no-reviews .icon{font-size:3rem;margin-bottom:12px}
+/* ACC */
+#acc-btn{position:fixed;bottom:100px;right:24px;width:46px;height:46px;background:linear-gradient(135deg,var(--teal),var(--teal-l));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;z-index:997;box-shadow:0 4px 20px var(--teal-glow);border:none;color:#fff}
+#acc-panel{position:fixed;bottom:156px;right:24px;width:250px;background:var(--bg2);border:1px solid var(--gb);border-radius:18px;padding:18px;z-index:996;display:none;backdrop-filter:blur(20px)}
+#acc-panel.open{display:block}
+#acc-panel h3{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:14px;text-align:center}
+.acc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.acc-row label{font-size:.76rem;color:var(--muted);flex:1}
+.acc-ctrl{display:flex;gap:5px}
+.acc-btn-sm{background:var(--bg3);border:1px solid var(--gb);color:var(--text);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:.76rem;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:inherit}
+.acc-btn-sm:hover{border-color:var(--teal-l)}.acc-btn-sm.active{background:var(--teal-glow);border-color:var(--teal-l);color:var(--teal-l)}
+.acc-divider{height:1px;background:var(--gb);margin:10px 0}
+.wa{position:fixed;bottom:30px;right:80px;width:48px;height:48px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 6px 28px rgba(37,211,102,.4);z-index:997;text-decoration:none}
+#stb{position:fixed;bottom:30px;right:24px;width:44px;height:44px;background:var(--bg2);border:1px solid var(--gb);border-radius:50%;cursor:pointer;color:var(--amber);font-size:.9rem;display:none;align-items:center;justify-content:center;z-index:997}
+#stb.on{display:flex}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.rv-card{animation:fu .4s both}
+@media(max-width:900px){nav{padding:0 20px}.main-wrap{grid-template-columns:1fr;padding:48px 22px}.rate-form{position:static}}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="curR"></div>
+
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo"><div class="logo-mark">🐾</div><div>PawLace<span class="logo-sub">Animal Hotel</span></div></a>
+    <a href="index.html" class="nav-back">← Back to Home</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-blob"></div><div class="ph-blob2"></div>
+  <div class="ph-inner">
+    <div class="ph-lbl">⭐ Reviews &amp; Ratings</div>
+    <h1>What Pet Families <em>Say About Us</em></h1>
+    <p>Real experiences from real pet owners. Your honest feedback helps us give every furry guest the best possible stay.</p>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <!-- RATING FORM -->
+  <div class="rate-form">
+    <h2>Leave a Review</h2>
+    <p>Share your PawLace experience with other pet owners.</p>
+    <div class="stars-row" id="star-row">
+      <span class="star" data-val="1" onclick="setStar(1)">★</span>
+      <span class="star" data-val="2" onclick="setStar(2)">★</span>
+      <span class="star" data-val="3" onclick="setStar(3)">★</span>
+      <span class="star" data-val="4" onclick="setStar(4)">★</span>
+      <span class="star" data-val="5" onclick="setStar(5)">★</span>
+    </div>
+    <p class="star-label" id="star-label">Tap to rate your experience</p>
+    <div class="field">
+      <label>Your Name</label>
+      <input type="text" id="f-name" placeholder="e.g. Ahmed Al-Rashid">
+    </div>
+    <div class="field">
+      <label>Your Pet's Name &amp; Type</label>
+      <input type="text" id="f-pet" placeholder="e.g. Max – Golden Labrador">
+    </div>
+    <div class="field">
+      <label>Service Used</label>
+      <select id="f-service">
+        <option value="">Select a service...</option>
+        <option>Boarding (Overnight Stay)</option>
+        <option>Grooming &amp; Spa</option>
+        <option>Veterinary Care</option>
+        <option>Forest Walking</option>
+        <option>Home Pickup &amp; Delivery</option>
+        <option>Full Package</option>
+      </select>
+    </div>
+    <p style="font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Category</p>
+    <div class="cat-grid" id="cat-grid">
+      <button class="cat-btn" onclick="selectCat(this,'General')">⭐ General</button>
+      <button class="cat-btn" onclick="selectCat(this,'Service')">🛎️ Service</button>
+      <button class="cat-btn" onclick="selectCat(this,'Staff')">👥 Staff</button>
+      <button class="cat-btn" onclick="selectCat(this,'Facilities')">🏨 Facilities</button>
+    </div>
+    <div class="field">
+      <label>Your Review</label>
+      <textarea id="f-comment" placeholder="Tell us about your experience. What did you love? What could we improve?"></textarea>
+    </div>
+    <button class="btn-submit" onclick="submitReview()">Submit Review 🐾</button>
+    <div class="success-msg" id="success-msg">✅ Thank you! Your review has been published.</div>
+  </div>
+
+  <!-- REVIEWS LIST -->
+  <div class="reviews-section">
+    <h2>Community Reviews</h2>
+    <p class="meta" id="reviews-meta">Loading reviews...</p>
+    
+    <!-- OVERALL SCORE -->
+    <div class="overall-box" id="overall-box" style="display:none">
+      <div class="overall-score">
+        <div class="overall-num" id="overall-num">5.0</div>
+        <div class="overall-stars" id="overall-stars">★★★★★</div>
+        <div class="overall-count" id="overall-count">0 reviews</div>
+      </div>
+      <div class="bar-rows" id="bar-rows"></div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterReviews('all',this)">All</button>
+      <button class="filter-btn" onclick="filterReviews(5,this)">★★★★★</button>
+      <button class="filter-btn" onclick="filterReviews(4,this)">★★★★</button>
+      <button class="filter-btn" onclick="filterReviews(3,this)">★★★</button>
+      <button class="filter-btn" onclick="filterReviews('Service',this)">Service</button>
+      <button class="filter-btn" onclick="filterReviews('Staff',this)">Staff</button>
+    </div>
+
+    <div id="reviews-container"></div>
+  </div>
+</div>
+
+<button id="acc-btn" onclick="toggleAcc()" title="Accessibility">♿</button>
+<div id="acc-panel">
+  <h3>Accessibility</h3>
+  <div class="acc-row"><label>Theme</label><div class="acc-ctrl"><button class="acc-btn-sm active" id="btn-dark" onclick="setTheme('dark')">🌙</button><button class="acc-btn-sm" id="btn-light" onclick="setTheme('light')">☀️</button></div></div>
+  <div class="acc-row"><label>Text</label><div class="acc-ctrl"><button class="acc-btn-sm" onclick="changeFont(-1)">A−</button><button class="acc-btn-sm" onclick="changeFont(0)">A</button><button class="acc-btn-sm" onclick="changeFont(1)">A+</button></div></div>
+  <div class="acc-divider"></div>
+  <div class="acc-row"><label>Language</label><div class="acc-ctrl"><button class="acc-btn-sm active" id="btn-en" onclick="setLang('en')">EN</button><button class="acc-btn-sm" id="btn-ar" onclick="setLang('ar')">AR</button></div></div>
+</div>
+<a href="https://wa.me/966500000000" target="_blank" class="wa">💬</a>
+<button id="stb" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ─── CURSOR ─── */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+document.addEventListener('mousemove',e=>{cur.style.cssText=`left:${e.clientX-5}px;top:${e.clientY-5}px`;setTimeout(()=>{curR.style.cssText=`left:${e.clientX-18}px;top:${e.clientY-18}px`},70)});
+
+/* ─── SCROLL ─── */
+window.addEventListener('scroll',()=>document.getElementById('stb').classList.toggle('on',scrollY>300));
+
+/* ─── STAR LABELS ─── */
+const starLabels=['','Poor — We\'ll work on it','Below average — We hear you','Good — Thank you!','Great — We\'re so glad!','Exceptional — You made our day! 🐾'];
+
+/* ─── STAR RATING ─── */
+let selectedStar=0;
+function setStar(n){
+  selectedStar=n;
+  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('active',i<n));
+  document.getElementById('star-label').textContent=starLabels[n];
+  document.getElementById('star-label').style.color=n>=4?'var(--teal-l)':n===3?'var(--amber)':'var(--coral)';
+}
+document.querySelectorAll('.star').forEach(s=>{
+  s.addEventListener('mouseenter',()=>{const v=+s.dataset.val;document.querySelectorAll('.star').forEach((x,i)=>{x.style.filter=i<v?'none':'grayscale(1)';x.style.opacity=i<v?'1':'.4';});document.getElementById('star-label').textContent=starLabels[v];});
+  s.addEventListener('mouseleave',()=>{setStar(selectedStar);});
+});
+
+/* ─── CATEGORY ─── */
+let selectedCat='General';
+function selectCat(btn,cat){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');selectedCat=cat;
+}
+
+/* ─── STORAGE ─── */
+let reviews=JSON.parse(localStorage.getItem('pl-reviews-v2')||'[]');
+
+/* ─── DEFAULT REVIEWS ─── */
+const defaultReviews=[
+  {name:'Sara Al-Ahmad',pet:'Luna — Siberian Husky',service:'Boarding (Overnight Stay)',cat:'General',stars:5,comment:'An exceptional experience from start to finish. My dog came back happy and calm, and the daily photos gave me complete peace of mind. The staff clearly adores every animal in their care. I won\'t go anywhere else!',date:'Feb 28, 2026',helpful:12},
+  {name:'Mohammed Al-Zahrani',pet:'Milo — Persian Cat',service:'Veterinary Care',cat:'Staff',stars:5,comment:'The vet team is incredibly professional. My cat had allergies and they handled it with the highest care — as if she were their own. I received detailed health updates twice a day. Truly outstanding service.',date:'Feb 20, 2026',helpful:8},
+  {name:'Reem Al-Otaibi',pet:'Coco — Miniature Poodle',service:'Grooming & Spa',cat:'Service',stars:5,comment:'From our first visit we became regulars. Clean rooms, wonderful staff, and my dog loves coming here more than home! The grooming is top-notch — Coco came back looking like a show dog.',date:'Feb 15, 2026',helpful:15},
+  {name:'Khaled Al-Ghamdi',pet:'Rocky — Black Labrador',service:'Full Package',cat:'Facilities',stars:4,comment:'Really impressed with the facilities. The rooms are spacious and well-maintained. The live camera was a great feature — I checked on Rocky multiple times a day. Would love a bit more outdoor space.',date:'Feb 10, 2026',helpful:5},
+  {name:'Nora Al-Shammari',pet:'Whiskers — British Shorthair',service:'Forest Walking',cat:'Service',stars:5,comment:'I was nervous about leaving Whiskers for the first time, but the team made the whole process so smooth. She even made a friend! The forest walks looked amazing on the Instagram updates. 10/10.',date:'Jan 30, 2026',helpful:9}
+];
+if(!reviews.length)reviews=[...defaultReviews];
+
+/* ─── SUBMIT ─── */
+function submitReview(){
+  if(!selectedStar){alert('Please select a star rating!');return;}
+  const name=document.getElementById('f-name').value.trim()||'Anonymous';
+  const pet=document.getElementById('f-pet').value.trim()||'Proud Pet Owner';
+  const service=document.getElementById('f-service').value||'PawLace Stay';
+  const comment=document.getElementById('f-comment').value.trim();
+  if(!comment){alert('Please share your experience!');return;}
+  const rev={name,pet,service,cat:selectedCat,stars:selectedStar,comment,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),helpful:0};
+  reviews.unshift(rev);
+  localStorage.setItem('pl-reviews-v2',JSON.stringify(reviews));
+  document.getElementById('f-name').value='';document.getElementById('f-pet').value='';
+  document.getElementById('f-comment').value='';document.getElementById('f-service').value='';
+  setStar(0);selectedStar=0;selectedCat='General';
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.cat-btn').classList.add('active');
+  document.getElementById('success-msg').classList.add('on');
+  setTimeout(()=>document.getElementById('success-msg').classList.remove('on'),4000);
+  currentFilter='all';document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  renderAll();
+}
+
+/* ─── FILTER ─── */
+let currentFilter='all';
+function filterReviews(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReviews(getFiltered());
+}
+function getFiltered(){
+  if(currentFilter==='all')return reviews;
+  if(typeof currentFilter==='number')return reviews.filter(r=>r.stars===currentFilter);
+  return reviews.filter(r=>r.cat===currentFilter);
+}
+
+/* ─── RENDER ─── */
+const emojiMap={5:'🐾',4:'😊',3:'🤔',2:'😟',1:'😢'};
+function renderReviews(list){
+  const c=document.getElementById('reviews-container');
+  document.getElementById('reviews-meta').textContent=`${list.length} review${list.length!==1?'s':''}${currentFilter!=='all'?' matching filter':''}`;
+  if(!list.length){c.innerHTML=`<div class="no-reviews"><div class="icon">🐾</div><p>No reviews yet for this filter.</p></div>`;return;}
+  c.innerHTML=list.map((r,i)=>`
+    <div class="rv-card" style="animation-delay:${i*.06}s">
+      <div class="rv-header">
+        <div class="rv-author">
+          <div class="rv-avatar">${emojiMap[r.stars]||'🐾'}</div>
+          <div><div class="rv-name">${escHtml(r.name)}</div><div class="rv-pet">${escHtml(r.pet)}</div></div>
+        </div>
+        <div class="rv-rating">
+          <div class="rv-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+          <div class="rv-date">${r.date}</div>
+        </div>
+      </div>
+      <div class="rv-category">🛎️ ${escHtml(r.service)}</div>
+      <p class="rv-text">${escHtml(r.comment)}</p>
+      <div class="rv-helpful">
+        <span>${r.helpful||0} found this helpful</span>
+        <button class="helpful-btn" onclick="markHelpful(${reviews.indexOf(r)})">👍 Helpful</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderOverall(){
+  const total=reviews.length;if(!total){document.getElementById('overall-box').style.display='none';return;}
+  document.getElementById('overall-box').style.display='flex';
+  const avg=(reviews.reduce((s,r)=>s+r.stars,0)/total).toFixed(1);
+  document.getElementById('overall-num').textContent=avg;
+  document.getElementById('overall-count').textContent=`${total} review${total!==1?'s':''}`;
+  const full=Math.round(+avg);
+  document.getElementById('overall-stars').textContent='★'.repeat(full)+'☆'.repeat(5-full);
+  const counts=[0,0,0,0,0];
+  reviews.forEach(r=>counts[r.stars-1]++);
+  document.getElementById('bar-rows').innerHTML=[5,4,3,2,1].map(n=>`
+    <div class="bar-row">
+      <div class="bar-label">${n}★</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${total?Math.round(counts[n-1]/total*100):0}%"></div></div>
+      <div class="bar-count">${counts[n-1]}</div>
+    </div>`).join('');
+}
+
+function renderAll(){renderOverall();renderReviews(getFiltered());}
+
+function markHelpful(idx){
+  if(!reviews[idx])return;
+  if(!reviews[idx].helpful)reviews[idx].helpful=0;
+  reviews[idx].helpful++;
+  localStorage.setItem('pl-reviews-v2',JSON.stringify(reviews));
+  renderAll();
+}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ─── ACC ─── */
+function toggleAcc(){document.getElementById('acc-panel').classList.toggle('open')}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('btn-dark').classList.toggle('active',t==='dark');document.getElementById('btn-light').classList.toggle('active',t==='light');localStorage.setItem('pl-theme',t)}
+let fs=1;function changeFont(d){if(d===0)fs=1;else fs=Math.min(1.5,Math.max(.7,fs+d*.1));document.body.style.fontSize=`calc(1rem * ${fs})`}
+function setLang(l){document.getElementById('btn-en').classList.toggle('active',l==='en');document.getElementById('btn-ar').classList.toggle('active',l==='ar');document.body.classList.toggle('lang-ar',l==='ar');document.documentElement.dir=l==='ar'?'rtl':'ltr'}
+
+/* ─── INIT ─── */
+(function(){
+  const t=localStorage.getItem('pl-theme');if(t)setTheme(t);
+  renderAll();
+})();
+</script>
+</body>
+</html>
